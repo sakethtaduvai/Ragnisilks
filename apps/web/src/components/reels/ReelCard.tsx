@@ -19,9 +19,7 @@ export function ReelCard({ reel }: { reel: Reel }) {
         {reel.thumbnailUrl ? (
           // eslint-disable-next-line @next/next/no-img-element -- remote thumbnails vary by platform
           <img src={reel.thumbnailUrl} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
-        ) : (
-          <span className="absolute inset-x-3.5 bottom-6 font-mono text-xs text-cream/90">[Reel thumbnail]</span>
-        )}
+        ) : null}
         <span className="absolute inset-x-3 top-3 flex justify-between gap-2">
           <Badge dark>{reel.platform === "youtube" ? "YouTube" : "Instagram"}</Badge>
           {style ? <Badge>{style.name}</Badge> : null}
@@ -34,7 +32,7 @@ export function ReelCard({ reel }: { reel: Reel }) {
         <span className="zari-stripe absolute inset-x-0 bottom-0 h-2.5" />
       </Link>
       <div className="flex flex-col gap-3.5 p-4">
-        <p className="text-[15px] leading-snug text-ink">{reel.caption ?? "[Reel caption]"}</p>
+        <p className="text-[15px] leading-snug text-ink">{reel.caption ?? (reel.sareeCode ? `Saree ${reel.sareeCode}` : "Watch the reel")}</p>
         <Link
           href={`${href}#enquire`}
           className="flex min-h-11 items-center justify-center rounded-full bg-brown-800 px-4 text-sm font-semibold text-cream hover:bg-brown-700"

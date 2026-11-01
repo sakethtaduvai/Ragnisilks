@@ -38,9 +38,7 @@ export function ReelPlayer({ reel, label, className, priority }: { reel: Reel; l
           {reel.thumbnailUrl ? (
             // eslint-disable-next-line @next/next/no-img-element -- remote thumbnails vary by platform
             <img src={reel.thumbnailUrl} alt="" className="absolute inset-0 size-full object-cover" loading={priority ? "eager" : "lazy"} />
-          ) : (
-            <span className="absolute inset-x-4 bottom-8 text-left font-mono text-xs text-cream/90">[Reel thumbnail]</span>
-          )}
+          ) : null}
           <span className="absolute left-3 top-3 flex gap-1.5">
             <Badge dark>{reel.platform === "youtube" ? "YouTube" : "Instagram"}</Badge>
           </span>

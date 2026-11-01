@@ -57,7 +57,8 @@ export const relatedQuery = /* groq */ `
 
 export const reelsQuery = /* groq */ `
 *[_type == "reel" && hidden != true] {
-  "id": _id, platform, url, caption, thumbnailUrl,
+  "id": _id, platform, url, caption,
+  "thumbnailUrl": coalesce(thumbnailUrl, saree->images[0].asset->url),
   "sareeCode": saree->code,
   "categorySlug": coalesce(category->slug.current, saree->category->slug.current),
   "styleSlug": coalesce(style->slug.current, saree->style->slug.current),
