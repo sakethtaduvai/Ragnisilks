@@ -28,7 +28,7 @@ export default async function EnquirePage({ searchParams }: Props) {
 
   return (
     <section aria-labelledby="enq-h" className="bg-brown-800 text-cream">
-      <div className="mx-auto grid items-start gap-16 px-4 py-20 md:px-10 xl:px-20 lg:grid-cols-2">
+      <div className="mx-auto grid grid-cols-1 items-start gap-16 px-4 py-20 md:px-10 xl:px-20 lg:grid-cols-2">
         <div>
           <p className="eyebrow text-gold">Send an enquiry</p>
           <h1 id="enq-h" className="mt-3.5 font-display text-5xl font-semibold leading-tight md:text-6xl">

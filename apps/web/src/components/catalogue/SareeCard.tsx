@@ -31,7 +31,7 @@ export function SareeCard({ saree, showPrice, whatsapp, view = "photos", compact
       <Link href={href} aria-label={`View saree ${saree.code}: ${typeLabel}`}>
         <SareeMedia
           tone={saree.tone}
-          label={reels ? "[Reel]" : "[Saree photo]"}
+          label=""
           src={reels ? undefined : saree.images[0]?.url}
           alt={saree.images[0]?.alt || `${saree.name} — ${typeLabel}`}
           ratio={reels ? "9/16" : "3/4"}

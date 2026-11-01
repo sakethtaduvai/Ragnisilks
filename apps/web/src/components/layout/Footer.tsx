@@ -7,7 +7,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
   return (
     <footer className="bg-brown-900 text-cream">
       <div className="mx-auto px-4 pb-9 pt-16 md:px-10 xl:px-20">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <Logo light compact />
             <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-cream-quiet">

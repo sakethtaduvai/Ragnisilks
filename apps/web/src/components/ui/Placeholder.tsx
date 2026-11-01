@@ -28,9 +28,9 @@ export function SareeMedia({ tone, label, src, alt = "", ratio = "3/4", play, ba
     >
       {src ? (
         <Image src={src} alt={alt} fill sizes={sizes ?? "(max-width: 768px) 50vw, 20vw"} className="object-cover" />
-      ) : (
+      ) : label ? (
         <span className="absolute inset-x-3 bottom-6 font-mono text-[11px] text-cream/90">{label}</span>
-      )}
+      ) : null}
       {badges ? <span className="absolute inset-x-3 top-3 flex flex-wrap gap-1.5">{badges}</span> : null}
       {play ? (
         <span className="absolute inset-0 flex items-center justify-center">

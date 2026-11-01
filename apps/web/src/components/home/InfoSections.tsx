@@ -54,7 +54,7 @@ export function KnowYourPattu() {
     <section aria-labelledby="guide-h" className="border-t border-line">
       <div className="mx-auto px-4 pt-24 md:px-10 xl:px-20">
         <SectionHeading id="guide-h" eyebrow="Shop by fabric & zari" title="Know your pattu" intro="Pure or semi, real zari or tested — every saree on our site is labelled, so you know what you're draping before you ask." />
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {GUIDE.map((g) => (
             <li key={g.title}>
               <Link href={g.href} className={`flex h-full flex-col gap-3 rounded-[20px] p-7 ${g.dark ? "bg-brown-800 text-cream" : "border border-line bg-sand"}`}>
@@ -84,7 +84,7 @@ export function HowItWorks() {
         <h2 id="how-h" className="mt-4 font-display text-5xl font-semibold text-brown-800">From a reel to your wardrobe</h2>
         <p className="mt-4 text-[17px] text-muted">No carts, no checkout forms. Just the saree you saw, and a conversation with our team.</p>
       </div>
-      <ol className="grid gap-8 md:grid-cols-3">
+      <ol className="grid grid-cols-1 gap-8 md:grid-cols-3">
         {STEPS.map(([n, title, text]) => (
           <li key={n} className="border-t border-line-strong pt-7">
             <span className="font-display text-6xl font-medium text-gold-deco">{n}</span>
@@ -99,7 +99,7 @@ export function HowItWorks() {
 
 export function RetailWholesale() {
   return (
-    <section id="wholesale" aria-label="Retail and wholesale" className="mx-auto grid gap-7 px-4 pb-24 md:px-10 xl:px-20 lg:grid-cols-2">
+    <section id="wholesale" aria-label="Retail and wholesale" className="mx-auto grid grid-cols-1 gap-7 px-4 pb-24 md:px-10 xl:px-20 lg:grid-cols-2">
       <div className="relative flex min-h-80 flex-col justify-between gap-8 overflow-hidden rounded-3xl bg-brown-800 p-12 text-cream">
         <div>
           <p className="eyebrow text-gold">Retail</p>
@@ -128,14 +128,21 @@ export function VisitStore({ settings }: { settings: SiteSettings }) {
   ];
   return (
     <section id="visit" aria-labelledby="visit-h" className="border-t border-line">
-      <div className="mx-auto grid gap-14 px-4 py-24 md:px-10 xl:px-20 lg:grid-cols-2">
+      <div className="mx-auto grid grid-cols-1 gap-10 px-4 py-16 md:px-10 md:py-24 xl:px-20 lg:grid-cols-2 lg:gap-14">
         {/* Replace with the Google Maps embed for the store once the address is confirmed. */}
         <div className="relative min-h-[420px] overflow-hidden rounded-3xl bg-[#EDE1CD] bg-[linear-gradient(rgba(74,31,22,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(74,31,22,.06)_1px,transparent_1px)] bg-[size:48px_48px]">
           <span className="absolute left-1/2 top-[46%] flex -translate-x-1/2 -translate-y-full flex-col items-center gap-2 text-brown-800">
             <span className="rounded-full bg-brown-800 px-3.5 py-2 text-[13px] font-semibold text-cream">Ragni Silks</span>
             <Icon name="pin" size={40} />
           </span>
-          <span className="absolute bottom-5 left-5 font-mono text-xs text-muted">[Embedded Google Map]</span>
+          <a
+            href={settings.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="absolute inset-x-5 bottom-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brown-800 px-5 text-[15px] font-semibold text-cream"
+          >
+            <Icon name="pin" size={18} /> Open in Google Maps
+          </a>
         </div>
         <div className="flex flex-col justify-center">
           <p className="eyebrow text-gold-text">Visit our shop</p>
@@ -161,7 +168,7 @@ export function VisitStore({ settings }: { settings: SiteSettings }) {
 export function EnquirySection({ settings }: { settings: SiteSettings }) {
   return (
     <section id="enquire" aria-labelledby="home-enq-h" className="bg-brown-800 text-cream">
-      <div className="mx-auto grid items-start gap-16 px-4 py-24 md:px-10 xl:px-20 lg:grid-cols-2">
+      <div className="mx-auto grid grid-cols-1 items-start gap-16 px-4 py-24 md:px-10 xl:px-20 lg:grid-cols-2">
         <div>
           <p className="eyebrow text-gold">Send an enquiry</p>
           <h2 id="home-enq-h" className="mt-3.5 font-display text-5xl font-semibold leading-tight md:text-6xl">Tell us what you&apos;re looking for</h2>

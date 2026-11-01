@@ -8,7 +8,7 @@ export function Hero({ heroReel, whatsapp }: { heroReel?: Reel; whatsapp: string
   return (
     <section aria-label="Introduction" className="relative overflow-hidden bg-brown-800 text-cream">
       <Image src="/brand/mark-cream.png" alt="" width={560} height={535} className="pointer-events-none absolute -bottom-28 -left-20 opacity-[0.06]" />
-      <div className="relative mx-auto grid items-center gap-16 px-4 pb-24 pt-20 md:px-10 xl:px-20 lg:grid-cols-2">
+      <div className="relative mx-auto grid grid-cols-1 items-center gap-16 px-4 pb-24 pt-20 md:px-10 xl:px-20 lg:grid-cols-2">
         <div>
           <p className="eyebrow flex items-center gap-3.5 text-gold">
             <span className="h-px w-10 bg-gold" /> {BRAND.tagline}

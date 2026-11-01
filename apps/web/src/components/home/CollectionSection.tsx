@@ -23,13 +23,13 @@ export function CollectionSection({ categories, styles }: { categories: Category
         }
       />
 
-      <div className="grid items-stretch gap-12 rounded-[28px] border border-line bg-sand p-6 md:p-8 lg:grid-cols-2">
+      <div className="grid grid-cols-1 items-stretch gap-8 rounded-[28px] border border-line bg-sand p-5 md:p-8 lg:grid-cols-2 lg:gap-12">
         <Link href={collectionHref(KANCHIPURAM)} aria-label="Shop all Kanchipuram pattu">
-          <SareeMedia tone="#7A1E2C" ratio="4/5" label="[Photo: Kanchipuram pattu — full drape]" className="h-full min-h-[420px] rounded-[20px]" />
+          <SareeMedia tone="#7A1E2C" ratio="4/5" label="" src="/sarees/saree-1.jpg" alt="Kanchipuram pattu saree in lavender pink with a gold border" className="h-full min-h-[420px] rounded-[20px]" />
         </Link>
-        <div className="flex flex-col justify-center">
+        <div className="flex min-w-0 flex-col justify-center">
           <p className="eyebrow text-gold-text">Kanchipuram Pattu</p>
-          <h3 className="mt-3 font-display text-5xl font-semibold leading-tight text-brown-800">One weave, many styles</h3>
+          <h3 className="mt-3 font-display text-4xl font-semibold leading-tight text-brown-800 md:text-5xl">One weave, many styles</h3>
           <p className="mb-6 mt-3 text-muted">Choose the Kanchipuram style you love — every one with its own sarees and reels.</p>
           <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
             {styles.map((s) => (
@@ -53,7 +53,7 @@ export function CollectionSection({ categories, styles }: { categories: Category
         {others.slice(0, 4).map((c) => (
           <li key={c.slug}>
             <Link href={collectionHref(c.slug)} className="flex flex-col gap-3">
-              <SareeMedia tone={c.tone} ratio="4/5" label={`[Photo: ${c.name}]`} />
+              <SareeMedia tone={c.tone} ratio="4/5" label="" />
               <span className="font-display text-[26px] font-semibold leading-tight text-brown-800">{c.name}</span>
             </Link>
           </li>
