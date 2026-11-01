@@ -5,12 +5,12 @@ const here = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 
 export default defineConfig({
   resolve: {
-    alias: {
-      "@ragni/shared": here("./packages/shared/src/index.ts"),
-      "@/": here("./apps/web/src/"),
+    alias: [
+      { find: "@ragni/shared", replacement: here("./packages/shared/src/index.ts") },
+      { find: /^@\//, replacement: here("./apps/web/src/") },
       // "server-only" throws outside a React Server Component; tests run server code directly.
-      "server-only": here("./tests/stubs/server-only.ts"),
-    },
+      { find: "server-only", replacement: here("./tests/stubs/server-only.ts") },
+    ],
   },
   test: {
     include: ["tests/**/*.test.ts"],
