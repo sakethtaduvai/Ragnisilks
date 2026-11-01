@@ -1,23 +1,16 @@
 import Link from "next/link";
-import { BRAND, KANCHIPURAM, formatIndianPhone, whatsappUrl, type SiteSettings } from "@ragni/shared";
+import { formatIndianPhone, whatsappUrl, type SiteContent, type SiteSettings } from "@ragni/shared";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 
-export const NAV = [
-  { href: `/collections/${KANCHIPURAM}`, label: "Pattu Sarees" },
-  { href: "/collections/bridal-pattu", label: "Bridal Pattu" },
-  { href: "/reels", label: "Reels" },
-  { href: "/#wholesale", label: "Wholesale" },
-  { href: "/#visit", label: "Visit Store" },
-];
-
-export function Header({ settings }: { settings: SiteSettings }) {
+export function Header({ settings, content }: { settings: SiteSettings; content: SiteContent }) {
+  const nav = content.header.nav;
   return (
     <>
       <div className="bg-brown-900 text-[13px] tracking-wide text-cream">
         <div className="mx-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-2.5 md:px-10 xl:px-20">
           <span className="hidden sm:inline">
-            {BRAND.tagline} — {BRAND.trade}, {BRAND.location}
+            {content.tagline} — {content.trade}, {content.location}
           </span>
           <span className="flex gap-6">
             <a href={`tel:${settings.phone}`} className="hover:text-gold">
@@ -33,7 +26,7 @@ export function Header({ settings }: { settings: SiteSettings }) {
         <div className="mx-auto flex items-center justify-between gap-6 px-4 py-4 md:px-10 xl:px-20">
           <Logo />
           <nav aria-label="Primary" className="hidden gap-8 text-[15px] font-medium lg:flex">
-            {NAV.map((item) => (
+            {nav.map((item) => (
               <Link key={item.label} href={item.href} className="py-2.5 text-ink hover:text-gold-text">
                 {item.label}
               </Link>
@@ -43,9 +36,9 @@ export function Header({ settings }: { settings: SiteSettings }) {
             href="/enquire"
             className="hidden rounded-full bg-brown-800 px-6 py-3.5 text-[15px] font-semibold text-cream hover:bg-brown-700 sm:inline-flex"
           >
-            Send an Enquiry
+            {content.header.ctaLabel}
           </Link>
-          <MobileMenu items={NAV} />
+          <MobileMenu items={nav} ctaLabel={content.header.ctaLabel} />
         </div>
       </header>
     </>

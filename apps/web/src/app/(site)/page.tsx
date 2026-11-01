@@ -1,4 +1,4 @@
-import { KANCHIPURAM } from "@ragni/shared";
+import { primaryCategory } from "@ragni/shared";
 import { CollectionSection, NewArrivals } from "@/components/home/CollectionSection";
 import { Hero } from "@/components/home/Hero";
 import {
@@ -10,6 +10,7 @@ import {
   VisitStore,
 } from "@/components/home/InfoSections";
 import { getCategories, getNewArrivals, getStyles } from "@/server/services/catalogue.service";
+import { getContent } from "@/server/services/content.service";
 import { getHeroReel, getReels } from "@/server/services/reel.service";
 import { getSettings } from "@/server/services/settings.service";
 
@@ -17,26 +18,28 @@ import { getSettings } from "@/server/services/settings.service";
 export const revalidate = 3600;
 
 export default async function HomePage() {
-  const [settings, categories, styles, newArrivals, heroReel, reels] = await Promise.all([
+  const [settings, content, categories, newArrivals, heroReel, reels] = await Promise.all([
     getSettings(),
+    getContent(),
     getCategories(),
-    getStyles(KANCHIPURAM),
     getNewArrivals(),
     getHeroReel(),
     getReels(),
   ]);
+  // Style tiles and the big home section follow whichever category is marked "Main category" in the admin panel.
+  const styles = await getStyles(primaryCategory(categories)?.slug);
 
   return (
     <>
-      <Hero heroReel={heroReel} whatsapp={settings.whatsapp} />
-      <CollectionSection categories={categories} styles={styles} />
-      <NewArrivals sarees={newArrivals} showPrice={settings.showPrices} whatsapp={settings.whatsapp} />
-      <ReelsSection reels={reels} styles={styles} settings={settings} />
-      <KnowYourPattu />
-      <HowItWorks />
-      <RetailWholesale />
-      <VisitStore settings={settings} />
-      <EnquirySection settings={settings} />
+      <Hero heroReel={heroReel} whatsapp={settings.whatsapp} content={content} />
+      <CollectionSection categories={categories} styles={styles} content={content} />
+      <NewArrivals sarees={newArrivals} showPrice={settings.showPrices} whatsapp={settings.whatsapp} content={content} />
+      <ReelsSection reels={reels} styles={styles} settings={settings} content={content} />
+      <KnowYourPattu content={content} />
+      <HowItWorks content={content} />
+      <RetailWholesale content={content} />
+      <VisitStore settings={settings} content={content} />
+      <EnquirySection settings={settings} content={content} />
     </>
   );
 }

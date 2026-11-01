@@ -18,6 +18,10 @@ export interface Category {
   /** True when the category has sub-styles (Kanchipuram). */
   hasStyles: boolean;
   order: number;
+  /** The shop's main category — drives the big home-page section and style tiles. */
+  featured?: boolean;
+  /** Cover photo uploaded in the admin panel. */
+  imageUrl?: string;
 }
 
 /** A sub-style inside a category, e.g. Kanchipuram › Meenakari. */

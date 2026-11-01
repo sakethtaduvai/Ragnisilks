@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { BRAND, KANCHIPURAM, formatIndianPhone, type SiteSettings } from "@ragni/shared";
+import { BRAND, fillContent, formatIndianPhone, type SiteContent, type SiteSettings } from "@ragni/shared";
 import { Logo } from "./Logo";
 
-export function Footer({ settings }: { settings: SiteSettings }) {
+export function Footer({ settings, content }: { settings: SiteSettings; content: SiteContent }) {
   const year = new Date().getFullYear();
   return (
     <footer className="bg-brown-900 text-cream">
@@ -11,14 +11,13 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           <div>
             <Logo light compact />
             <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-cream-quiet">
-              {BRAND.tagline}. {BRAND.promise}.
+              {content.tagline}. {content.promise}.
             </p>
           </div>
           <FooterCol title="Explore">
-            <FooterLink href={`/collections/${KANCHIPURAM}`}>Pattu sarees</FooterLink>
-            <FooterLink href="/reels">Reels &amp; videos</FooterLink>
-            <FooterLink href="/#wholesale">Wholesale</FooterLink>
-            <FooterLink href="/enquire">Send an enquiry</FooterLink>
+            {content.footer.explore.map((l) => (
+              <FooterLink key={l.label} href={l.href}>{l.label}</FooterLink>
+            ))}
           </FooterCol>
           <FooterCol title="Visit">
             <span className="leading-relaxed text-cream-quiet">{settings.address}</span>
@@ -33,16 +32,16 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           </FooterCol>
         </div>
         <p className="mt-10 rounded-xl border border-cream/15 px-4 py-3 text-[13px] text-cream-quiet">
-          Our only official WhatsApp is {formatIndianPhone(settings.phone)}. We never ask for payment outside our own
-          payment links.
+          {fillContent(content.footer.notice, formatIndianPhone(settings.phone))}
         </p>
         <div className="mt-8 flex flex-wrap justify-between gap-3 border-t border-cream/15 pt-6 text-[13px] text-cream-quiet">
           <span>
             © {year} {BRAND.name}. All rights reserved.
           </span>
           <span className="flex gap-5">
-            <Link href="/policies/privacy" className="hover:text-cream">Privacy</Link>
-            <Link href="/policies/terms" className="hover:text-cream">Terms</Link>
+            {content.footer.legal.map((l) => (
+              <Link key={l.label} href={l.href} className="hover:text-cream">{l.label}</Link>
+            ))}
           </span>
         </div>
       </div>

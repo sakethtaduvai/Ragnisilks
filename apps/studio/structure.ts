@@ -14,5 +14,7 @@ export const structure: StructureResolver = (S) =>
       S.documentTypeListItem("category").title("Categories"),
       S.documentTypeListItem("style").title("Styles (e.g. Kanchipuram › Meenakari)"),
       S.divider(),
-      S.listItem().title("Site settings").id("siteSettings").child(S.document().schemaType("siteSettings").documentId("siteSettings")),
+      S.listItem().title("Page content (headings, menu, footer…)").id("siteContent").child(S.document().schemaType("siteContent").documentId("siteContent")),
+      S.documentTypeListItem("policy").title("Policy pages (privacy, terms…)"),
+      S.listItem().title("Site settings (phone, address, links)").id("siteSettings").child(S.document().schemaType("siteSettings").documentId("siteSettings")),
     ]);

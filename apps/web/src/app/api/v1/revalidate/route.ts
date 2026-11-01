@@ -5,7 +5,7 @@ import { ok, withErrorHandling } from "@/server/exceptions/handlers";
 
 export const runtime = "nodejs";
 
-const KNOWN_TYPES = new Set(["category", "style", "saree", "reel", "siteSettings"]);
+const KNOWN_TYPES = new Set(["category", "style", "saree", "reel", "siteSettings", "siteContent", "policy"]);
 
 /**
  * POST /api/v1/revalidate — Sanity webhook. Refreshes cached pages within seconds

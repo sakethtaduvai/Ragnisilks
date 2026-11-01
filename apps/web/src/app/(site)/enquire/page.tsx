@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { formatIndianPhone, whatsappUrl } from "@ragni/shared";
 import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
+import { getContent } from "@/server/services/content.service";
 import { getSettings } from "@/server/services/settings.service";
 
 export const metadata: Metadata = {
@@ -23,21 +24,17 @@ function safeReelUrl(value: unknown): string | undefined {
 }
 
 export default async function EnquirePage({ searchParams }: Props) {
-  const settings = await getSettings();
+  const [settings, content] = await Promise.all([getSettings(), getContent()]);
+  const e = content.enquiry;
   const reelUrl = safeReelUrl((await searchParams).reel);
 
   return (
     <section aria-labelledby="enq-h" className="bg-brown-800 text-cream">
       <div className="mx-auto grid grid-cols-1 items-start gap-16 px-4 py-20 md:px-10 xl:px-20 lg:grid-cols-2">
         <div>
-          <p className="eyebrow text-gold">Send an enquiry</p>
-          <h1 id="enq-h" className="mt-3.5 font-display text-5xl font-semibold leading-tight md:text-6xl">
-            Tell us what you&apos;re looking for
-          </h1>
-          <p className="mt-5 max-w-md text-[17px] leading-relaxed text-cream-muted">
-            Saw a saree in a reel, or planning for a wedding? Share a few details and our team will get back to you with
-            options, prices and availability.
-          </p>
+          <p className="eyebrow text-gold">{e.eyebrow}</p>
+          <h1 id="enq-h" className="mt-3.5 font-display text-5xl font-semibold leading-tight md:text-6xl">{e.title}</h1>
+          <p className="mt-5 max-w-md text-[17px] leading-relaxed text-cream-muted">{e.text}</p>
           <ul className="mt-10 flex flex-col gap-1 text-cream">
             <li><a className="block border-b border-cream/15 py-3" href={whatsappUrl(settings.whatsapp)} target="_blank" rel="noopener noreferrer">WhatsApp · {formatIndianPhone(settings.phone)}</a></li>
             <li><a className="block border-b border-cream/15 py-3" href={`tel:${settings.phone}`}>Call · {formatIndianPhone(settings.phone)}</a></li>

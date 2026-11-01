@@ -5,6 +5,7 @@ import { LinkButton } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getStyles } from "@/server/services/catalogue.service";
+import { getContent } from "@/server/services/content.service";
 import { getReels } from "@/server/services/reel.service";
 import { getSettings } from "@/server/services/settings.service";
 
@@ -18,7 +19,8 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 export default async function ReelsPage({ searchParams }: Props) {
   const raw = (await searchParams).style;
   const styleParam = typeof raw === "string" && /^[a-z0-9-]{1,40}$/.test(raw) ? raw : undefined;
-  const [styles, settings] = await Promise.all([getStyles(), getSettings()]);
+  const [styles, settings, content] = await Promise.all([getStyles(), getSettings(), getContent()]);
+  const c = content.reels;
   const active = styles.find((s) => s.slug === styleParam)?.slug;
   const reels = await getReels({ style: active });
 
@@ -27,9 +29,9 @@ export default async function ReelsPage({ searchParams }: Props) {
       <div className="mx-auto px-4 py-20 md:px-10 xl:px-20">
         <SectionHeading
           id="reels-h"
-          eyebrow="Reels & Videos"
-          title="See the drape before you visit"
-          intro="Every reel from our Instagram and YouTube, in one place. Found the one? Tap Enquire — we'll know exactly which saree you mean."
+          eyebrow={c.eyebrow}
+          title={c.title}
+          intro={c.intro}
           action={
             <div className="flex flex-wrap gap-3">
               <LinkButton href={settings.instagram} variant="outline"><Icon name="instagram" size={18} /> Instagram</LinkButton>
@@ -45,7 +47,7 @@ export default async function ReelsPage({ searchParams }: Props) {
         </nav>
         {reels.length === 0 ? (
           <p className="rounded-3xl border border-dashed border-line-strong px-6 py-16 text-center text-muted">
-            No reels in this style yet — follow us on Instagram for new drapes every week.
+            {c.emptyText}
           </p>
         ) : (
           <ul className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">

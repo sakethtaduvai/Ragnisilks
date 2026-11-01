@@ -18,6 +18,7 @@ export const CATEGORIES: Category[] = [
     tone: "#7A1E2C",
     hasStyles: true,
     order: 1,
+    featured: true,
   },
   {
     slug: "gadwal-pattu",
@@ -94,6 +95,11 @@ export const OCCASION_LABEL: Record<Occasion, string> = {
 
 export const FABRICS = Object.keys(FABRIC_LABEL) as Fabric[];
 export const ZARIS = Object.keys(ZARI_LABEL) as Zari[];
+
+/** The category marked "Main category" in the admin panel (falls back to the first one that has styles). */
+export function primaryCategory(categories: Category[] = CATEGORIES): Category | undefined {
+  return categories.find((c) => c.featured) ?? categories.find((c) => c.hasStyles) ?? categories[0];
+}
 
 export function findCategory(slug: string, categories: Category[] = CATEGORIES) {
   return categories.find((c) => c.slug === slug);

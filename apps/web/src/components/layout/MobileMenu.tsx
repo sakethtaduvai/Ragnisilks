@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Icon } from "@/components/ui/Icon";
 
-export function MobileMenu({ items }: { items: { href: string; label: string }[] }) {
+export function MobileMenu({ items, ctaLabel }: { items: { href: string; label: string }[]; ctaLabel: string }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -36,7 +36,7 @@ export function MobileMenu({ items }: { items: { href: string; label: string }[]
             ))}
           </ul>
           <Link href="/enquire" className="mt-5 flex min-h-12 items-center justify-center rounded-full bg-brown-800 font-semibold text-cream">
-            Send an Enquiry
+            {ctaLabel}
           </Link>
         </nav>
       ) : null}

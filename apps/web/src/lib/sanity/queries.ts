@@ -6,7 +6,9 @@
 export const categoriesQuery = /* groq */ `
 *[_type == "category"] | order(order asc) {
   "slug": slug.current, name, blurb, "tone": coalesce(tone, "#4A1F16"),
-  "hasStyles": count(*[_type == "style" && references(^._id)]) > 0, order
+  "hasStyles": count(*[_type == "style" && references(^._id)]) > 0, order,
+  "featured": coalesce(featured, false),
+  "imageUrl": image.asset->url
 }`;
 
 export const stylesQuery = /* groq */ `
@@ -75,3 +77,9 @@ export const settingsQuery = /* groq */ `
   phone, whatsapp, email, address, hours, mapsUrl, instagram, youtube, facebook,
   "showPrices": coalesce(showPrices, false)
 }`;
+
+/** The single "Page content" document; merged over the defaults in @ragni/shared. */
+export const contentQuery = /* groq */ `*[_type == "siteContent"][0]`;
+
+export const policiesQuery = /* groq */ `
+*[_type == "policy"] | order(title asc) { "slug": slug.current, title, "body": coalesce(body, []) }`;
