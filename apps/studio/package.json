@@ -10,11 +10,11 @@
     "clean": "rm -rf dist .sanity .turbo node_modules"
   },
   "dependencies": {
-    "@sanity/vision": "^6.18.0",
+    "@sanity/vision": "^6.21.0",
     "react": "^19.3.0",
-    "react-dom": "^19.3.0",
+    "react-dom": "^19.3.1",
     "sanity": "^6.18.0",
-    "styled-components": "^6.5.3"
+    "styled-components": "^6.6.0"
   },
   "devDependencies": {
     "@ragni/config": "*",
