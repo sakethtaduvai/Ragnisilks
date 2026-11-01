@@ -10,6 +10,7 @@
     "dev": "npm run dev --workspace @ragni/web",
     "dev:web": "npm run dev --workspace @ragni/web",
     "dev:studio": "npm run dev --workspace @ragni/studio",
+    "deploy:studio": "npm run deploy --workspace @ragni/studio",
     "build": "turbo run build",
     "build:web": "turbo run build --filter=@ragni/web",
     "typecheck": "turbo run typecheck",
