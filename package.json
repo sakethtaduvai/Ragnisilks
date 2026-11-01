@@ -1,0 +1,30 @@
+{
+  "name": "ragni-silks",
+  "private": true,
+  "description": "Ragni Silks \u00e2\u20ac\u201d pattu saree website (storefront, API and admin)",
+  "packageManager": "npm@11.17.0",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace @ragni/web",
+    "dev:web": "npm run dev --workspace @ragni/web",
+    "dev:studio": "npm run dev --workspace @ragni/studio",
+    "build": "turbo run build",
+    "build:web": "turbo run build --filter=@ragni/web",
+    "typecheck": "turbo run typecheck",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev:all": "turbo run dev"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.7",
+    "typescript": "^5.9.3",
+    "vitest": "^5.0.3"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}

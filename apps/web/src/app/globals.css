@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Brand tokens — taken from the Ragni Silks logo (cream gopuram on deep brown). */
+@theme {
+  --color-brown-950: #1c0b07;
+  --color-brown-900: #2e120c;
+  --color-brown-800: #4a1f16;
+  --color-brown-700: #5a2a1e;
+  --color-ivory: #fbf6ee;
+  --color-sand: #f3e8d6;
+  --color-line: #e6d7c0;
+  --color-line-strong: #cdb89a;
+  --color-cream: #f6ecdc;
+  --color-cream-muted: #e9dcc8;
+  --color-cream-quiet: #d8c6ae;
+  --color-gold: #e2be73;
+  --color-gold-text: #8a6224;
+  --color-gold-deco: #b8893b;
+  --color-zari: #c9a24f;
+  --color-ink: #2a1712;
+  --color-muted: #6b4e43;
+  --color-whatsapp: #1c6b45;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", system-ui, sans-serif;
+  --font-wordmark: "Rozha One", Georgia, serif;
+  --font-telugu: "Noto Serif Telugu", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-zari);
+    outline-offset: 3px;
+  }
+}
+
+/* Zari border stripe used on photo / reel placeholders and cards. */
+@utility zari-stripe {
+  background: repeating-linear-gradient(90deg, var(--color-zari) 0 7px, rgb(0 0 0 / 0.25) 7px 14px);
+}
+
+@utility eyebrow {
+  font-size: 0.8125rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,6 @@
+# How to report a security problem with this website (RFC 9116).
+# Replace the contact with the shop's security email once one exists.
+Contact: tel:+919849291614
+Contact: https://wa.me/919849291614
+Expires: 2027-10-12T00:00:00.000Z
+Preferred-Languages: en, te

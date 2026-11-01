@@ -1,0 +1,46 @@
+# Checks every pull request and push to main. Vercel deploys separately
+# (preview per PR, production on main) once the repo is connected to Vercel.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Least privilege: this workflow only needs to read the code.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Security audit (production dependencies)
+        run: pnpm audit --prod --audit-level high
+
+      - name: Type-check
+        run: pnpm typecheck
+
+      - name: Tests
+        run: pnpm test
+
+      - name: Build website
+        run: pnpm build:web
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
