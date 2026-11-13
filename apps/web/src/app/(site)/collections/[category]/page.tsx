@@ -78,15 +78,6 @@ export default async function CollectionPage({ params, searchParams }: Props) {
             </LinkButton>
           </div>
         </div>
-        <div className="relative border-t border-cream/15">
-          <nav aria-label="Pattu categories" className="mx-auto flex gap-2.5 overflow-x-auto px-4 py-3.5 md:px-10 xl:px-20">
-            {categories.map((c) => (
-              <FilterChip key={c.slug} href={collectionHref(c.slug)} active={c.slug === slug} tone="dark">
-                {c.name}
-              </FilterChip>
-            ))}
-          </nav>
-        </div>
       </section>
 
       {category.hasStyles && styles.length > 0 ? (
