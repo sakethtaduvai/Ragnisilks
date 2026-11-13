@@ -35,6 +35,13 @@ export interface SiteContent {
     intro: string;
     primaryCta: string;
     secondaryCta: string;
+    /** What fills the right side of the banner: real footage, the illustrated loom, or the featured reel. */
+    visual: "video" | "loom" | "reel";
+    /** Footage shown when visual is "video": uploaded in the admin panel. Empty = nothing uploaded yet. */
+    videoUrl: string;
+    posterUrl: string;
+    visualBadge: string;
+    visualCaption: string;
     stats: { title: string; text: string }[];
   };
   collection: {
@@ -45,7 +52,6 @@ export interface SiteContent {
     featuredTitle: string;
     featuredIntro: string;
     shopAllLabel: string;
-    moreTitle: string;
   };
   newArrivals: { eyebrow: string; title: string };
   reels: { eyebrow: string; title: string; intro: string; seeAllLabel: string; emptyText: string };
@@ -54,7 +60,7 @@ export interface SiteContent {
   retail: { eyebrow: string; title: string; text: string; linkLabel: string; linkHref: string };
   wholesale: { eyebrow: string; title: string; text: string; linkLabel: string; linkHref: string };
   visit: { eyebrow: string; title: string; directionsLabel: string; callLabel: string };
-  enquiry: { eyebrow: string; title: string; text: string };
+  enquiry: { eyebrow: string; title: string; text: string; notSureLabel: string; occasions: string[] };
 }
 
 export const DEFAULT_CONTENT: SiteContent = {
@@ -94,6 +100,11 @@ export const DEFAULT_CONTENT: SiteContent = {
       "Kanchipuram pattu in every style — Meenakari, Dharmavaram, Tissue, pure & semi — handpicked for every celebration. Watch every drape on video, then enquire in a tap. Wholesale & Retail from KPHB, Hyderabad.",
     primaryCta: "Watch the collection",
     secondaryCta: "Enquire on WhatsApp",
+    visual: "video",
+    videoUrl: "/media/saree-weaving.mp4",
+    posterUrl: "/media/saree-weaving-poster.jpg",
+    visualBadge: "Handloom",
+    visualCaption: "Woven thread by thread",
     stats: [
       { title: "Wholesale & Retail", text: "One store, both counters" },
       { title: "KPHB, Hyderabad", text: "Visit our shop" },
@@ -108,7 +119,6 @@ export const DEFAULT_CONTENT: SiteContent = {
     featuredTitle: "One weave, many styles",
     featuredIntro: "Choose the style you love — every one with its own sarees and reels.",
     shopAllLabel: "Shop all",
-    moreTitle: "More pattu weaves",
   },
   newArrivals: { eyebrow: "New arrivals", title: "Fresh from the loom" },
   reels: {
@@ -191,6 +201,8 @@ export const DEFAULT_CONTENT: SiteContent = {
     eyebrow: "Send an enquiry",
     title: "Tell us what you're looking for",
     text: "Saw a saree in a reel, or planning for a wedding? Share a few details and our team will get back to you with options, prices and availability.",
+    notSureLabel: "Not sure yet",
+    occasions: ["Wedding / Bridal", "Festival", "Function / Party", "Gift", "Wholesale order"],
   },
 };
 

@@ -14,31 +14,19 @@ interface Props {
   reelUrl?: string;
   /** Show saree type / occasion pickers (general form) or not (saree-specific form). */
   general?: boolean;
+  /** "Saree type" choices — built from the shop's categories and styles. */
+  sareeTypes?: string[];
+  /** "Occasion" choices — edited in the admin panel. */
+  occasions?: string[];
   title?: string;
   className?: string;
 }
-
-const SAREE_TYPES = [
-  "Not sure yet",
-  "Kanchipuram — Pure Kanchi",
-  "Kanchipuram — Semi Kanchi",
-  "Kanchipuram — Meenakari",
-  "Kanchipuram — Dharmavaram",
-  "Kanchipuram — Tissue",
-  "Kanchipuram — Pure Zari",
-  "Kanchipuram — Bridal",
-  "Gadwal pattu",
-  "Uppada pattu",
-  "Banarasi pattu",
-  "Soft silk pattu",
-];
-const OCCASIONS = ["Wedding / Bridal", "Festival", "Function / Party", "Gift", "Wholesale order"];
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; via: "whatsapp" | "call" } | { kind: "error"; message: string };
 
 const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
-export function EnquiryForm({ whatsapp, sareeCode, sareeName, reelUrl, general, title = "Enquire about this saree", className }: Props) {
+export function EnquiryForm({ whatsapp, sareeCode, sareeName, reelUrl, general, sareeTypes = [], occasions = [], title = "Enquire about this saree", className }: Props) {
   const id = useId();
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -136,13 +124,13 @@ export function EnquiryForm({ whatsapp, sareeCode, sareeName, reelUrl, general, 
           <div className="flex flex-col gap-1.5">
             <label htmlFor={`${id}-type`} className="text-sm font-semibold">Saree type</label>
             <select id={`${id}-type`} name="sareeType" className={field}>
-              {SAREE_TYPES.map((t) => <option key={t}>{t}</option>)}
+              {sareeTypes.map((t) => <option key={t}>{t}</option>)}
             </select>
           </div>
           <div className="flex flex-col gap-1.5">
             <label htmlFor={`${id}-occ`} className="text-sm font-semibold">Occasion</label>
             <select id={`${id}-occ`} name="occasion" className={field}>
-              {OCCASIONS.map((o) => <option key={o}>{o}</option>)}
+              {occasions.map((o) => <option key={o}>{o}</option>)}
             </select>
           </div>
         </div>

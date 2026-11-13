@@ -94,6 +94,8 @@ export interface SiteSettings {
   address: string;
   hours: string;
   mapsUrl: string;
+  /** Google Maps embed address (Share → Embed a map → the src of the iframe). */
+  mapEmbedUrl?: string;
   instagram: string;
   youtube: string;
   facebook: string;

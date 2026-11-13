@@ -120,17 +120,22 @@ export function VisitStore({ settings, content }: { settings: SiteSettings; cont
   return (
     <section id="visit" aria-labelledby="visit-h" className="border-t border-line">
       <div className="mx-auto grid grid-cols-1 gap-10 px-4 py-16 md:px-10 md:py-24 xl:px-20 lg:grid-cols-2 lg:gap-14">
-        {/* Replace with the Google Maps embed for the store once the address is confirmed. */}
-        <div className="relative min-h-[420px] overflow-hidden rounded-3xl bg-[#EDE1CD] bg-[linear-gradient(rgba(74,31,22,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(74,31,22,.06)_1px,transparent_1px)] bg-[size:48px_48px]">
-          <span className="absolute left-1/2 top-[46%] flex -translate-x-1/2 -translate-y-full flex-col items-center gap-2 text-brown-800">
-            <span className="rounded-full bg-brown-800 px-3.5 py-2 text-[13px] font-semibold text-cream">Ragni Silks</span>
-            <Icon name="pin" size={40} />
-          </span>
+        <div className="relative min-h-[360px] overflow-hidden rounded-3xl border border-line bg-[#EDE1CD] md:min-h-[420px]">
+          {settings.mapEmbedUrl ? (
+            <iframe
+              src={settings.mapEmbedUrl}
+              title="Ragni Silks on Google Maps"
+              className="absolute inset-0 size-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          ) : null}
           <a
             href={settings.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="absolute inset-x-5 bottom-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brown-800 px-5 text-[15px] font-semibold text-cream"
+            className="absolute inset-x-5 bottom-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brown-800 px-5 text-[15px] font-semibold text-cream shadow-lg"
           >
             <Icon name="pin" size={18} /> Open in Google Maps
           </a>
@@ -156,7 +161,7 @@ export function VisitStore({ settings, content }: { settings: SiteSettings; cont
   );
 }
 
-export function EnquirySection({ settings, content }: { settings: SiteSettings; content: SiteContent }) {
+export function EnquirySection({ settings, content, sareeTypes }: { settings: SiteSettings; content: SiteContent; sareeTypes: string[] }) {
   const e = content.enquiry;
   return (
     <section id="enquire" aria-labelledby="home-enq-h" className="bg-brown-800 text-cream">
@@ -166,7 +171,7 @@ export function EnquirySection({ settings, content }: { settings: SiteSettings; 
           <h2 id="home-enq-h" className="mt-3.5 font-display text-5xl font-semibold leading-tight md:text-6xl">{e.title}</h2>
           <p className="mt-5 max-w-md text-[17px] leading-relaxed text-cream-muted">{e.text}</p>
         </div>
-        <EnquiryForm whatsapp={settings.whatsapp} general title="Enquiry form" className="text-ink" />
+        <EnquiryForm whatsapp={settings.whatsapp} general sareeTypes={sareeTypes} occasions={e.occasions} title="Enquiry form" className="text-ink" />
       </div>
     </section>
   );

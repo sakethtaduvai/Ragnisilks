@@ -74,12 +74,16 @@ export const reelsQuery = /* groq */ `
 
 export const settingsQuery = /* groq */ `
 *[_type == "siteSettings"][0] {
-  phone, whatsapp, email, address, hours, mapsUrl, instagram, youtube, facebook,
+  phone, whatsapp, email, address, hours, mapsUrl, mapEmbedUrl, instagram, youtube, facebook,
   "showPrices": coalesce(showPrices, false)
 }`;
 
 /** The single "Page content" document; merged over the defaults in @ragni/shared. */
-export const contentQuery = /* groq */ `*[_type == "siteContent"][0]`;
+export const contentQuery = /* groq */ `*[_type == "siteContent"][0]{
+  ...,
+  "heroVideoUrl": hero.videoFile.asset->url,
+  "heroPosterUrl": hero.posterImage.asset->url
+}`;
 
 export const policiesQuery = /* groq */ `
 *[_type == "policy"] | order(title asc) { "slug": slug.current, title, "body": coalesce(body, []) }`;

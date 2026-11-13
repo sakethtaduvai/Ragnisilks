@@ -13,6 +13,7 @@ const csp = [
   `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://cdn.sanity.io https://res.cloudinary.com https://*.cdninstagram.com https://i.ytimg.com",
+  "media-src 'self' https://cdn.sanity.io",
   "font-src 'self' data:",
   "frame-src https://www.instagram.com https://www.youtube-nocookie.com https://www.google.com https://challenges.cloudflare.com",
   "connect-src 'self' https://challenges.cloudflare.com",

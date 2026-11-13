@@ -9,7 +9,6 @@ import { collectionHref } from "@/lib/url";
 
 export function CollectionSection({ categories, styles, content }: { categories: Category[]; styles: Style[]; content: SiteContent }) {
   const main = primaryCategory(categories);
-  const others = categories.filter((c) => c.slug !== main?.slug);
   const c = content.collection;
   return (
     <section id="weaves" aria-labelledby="weaves-h" className="mx-auto px-4 py-24 md:px-10 xl:px-20">
@@ -61,21 +60,6 @@ export function CollectionSection({ categories, styles, content }: { categories:
         </div>
       ) : null}
 
-      {others.length > 0 ? (
-        <>
-          <h3 className="mb-6 mt-18 font-display text-3xl font-semibold text-brown-800">{c.moreTitle}</h3>
-          <ul className="grid grid-cols-2 gap-7 lg:grid-cols-4">
-            {others.slice(0, 4).map((cat) => (
-              <li key={cat.slug}>
-                <Link href={collectionHref(cat.slug)} className="flex flex-col gap-3">
-                  <SareeMedia tone={cat.tone} ratio="4/5" label="" src={cat.imageUrl} alt={cat.name} />
-                  <span className="font-display text-[26px] font-semibold leading-tight text-brown-800">{cat.name}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </>
-      ) : null}
     </section>
   );
 }

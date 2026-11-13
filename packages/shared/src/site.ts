@@ -20,6 +20,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   address: "Kukatpally, Hyderabad",
   hours: "Open all days, 10 AM – 9 PM IST",
   mapsUrl: "https://maps.app.goo.gl/Zda1xF3Cr1SVsH578",
+  mapEmbedUrl:
+    "https://www.google.com/maps?q=RAGNI+SILKS,+Dharma+Reddy+Colony+Phase+I,+Kukatpally,+Hyderabad,+Telangana+500072&output=embed",
   instagram: "https://www.instagram.com/ragnisilks/",
   youtube: "https://youtube.com/@ragnisilks",
   facebook: "https://m.facebook.com/profile.php?id=61585287596473",

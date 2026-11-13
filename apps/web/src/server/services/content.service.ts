@@ -8,8 +8,14 @@ import { contentQuery, policiesQuery } from "@/lib/sanity/queries";
 /** All editable page text: the shop's "Page content" document overlaid on the defaults, field by field. */
 export const getContent = cache(async (): Promise<SiteContent> => {
   if (!features.sanity) return DEFAULT_CONTENT;
-  const remote = await sanityFetch<unknown>(contentQuery, {}, ["siteContent"]);
-  return mergeContent(DEFAULT_CONTENT, remote);
+  const remote = await sanityFetch<Record<string, unknown> | null>(contentQuery, {}, ["siteContent"]);
+  const content = mergeContent(DEFAULT_CONTENT, remote);
+  // Footage uploaded in the admin panel replaces the built-in clip.
+  if (typeof remote?.heroVideoUrl === "string" && remote.heroVideoUrl.trim()) {
+    content.hero.videoUrl = remote.heroVideoUrl;
+    content.hero.posterUrl = typeof remote.heroPosterUrl === "string" ? remote.heroPosterUrl : "";
+  }
+  return content;
 });
 
 /** Policy pages: the shop's own pages, plus any default page they have not written yet. */

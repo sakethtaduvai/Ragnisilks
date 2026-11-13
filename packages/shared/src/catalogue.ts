@@ -96,6 +96,20 @@ export const OCCASION_LABEL: Record<Occasion, string> = {
 export const FABRICS = Object.keys(FABRIC_LABEL) as Fabric[];
 export const ZARIS = Object.keys(ZARI_LABEL) as Zari[];
 
+/**
+ * Options for the enquiry form's "Saree type" dropdown, built from the shop's own categories and styles:
+ * "<Category> — <Style>" for categories that have styles, otherwise just the category name.
+ */
+export function sareeTypeOptions(categories: Category[], styles: Style[], notSureLabel: string): string[] {
+  const options = [notSureLabel];
+  for (const c of [...categories].sort((a, b) => a.order - b.order)) {
+    const own = styles.filter((s) => s.categorySlug === c.slug).sort((a, b) => a.order - b.order);
+    if (own.length === 0) options.push(c.name.slice(0, 60));
+    else for (const s of own) options.push(`${c.name} — ${s.name}`.slice(0, 60));
+  }
+  return options;
+}
+
 /** The category marked "Main category" in the admin panel (falls back to the first one that has styles). */
 export function primaryCategory(categories: Category[] = CATEGORIES): Category | undefined {
   return categories.find((c) => c.featured) ?? categories.find((c) => c.hasStyles) ?? categories[0];

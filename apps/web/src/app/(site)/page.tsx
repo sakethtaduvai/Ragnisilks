@@ -1,4 +1,4 @@
-import { primaryCategory } from "@ragni/shared";
+import { primaryCategory, sareeTypeOptions } from "@ragni/shared";
 import { CollectionSection, NewArrivals } from "@/components/home/CollectionSection";
 import { Hero } from "@/components/home/Hero";
 import {
@@ -27,7 +27,8 @@ export default async function HomePage() {
     getReels(),
   ]);
   // Style tiles and the big home section follow whichever category is marked "Main category" in the admin panel.
-  const styles = await getStyles(primaryCategory(categories)?.slug);
+  const [styles, allStyles] = await Promise.all([getStyles(primaryCategory(categories)?.slug), getStyles()]);
+  const sareeTypes = sareeTypeOptions(categories, allStyles, content.enquiry.notSureLabel);
 
   return (
     <>
@@ -39,7 +40,7 @@ export default async function HomePage() {
       <HowItWorks content={content} />
       <RetailWholesale content={content} />
       <VisitStore settings={settings} content={content} />
-      <EnquirySection settings={settings} content={content} />
+      <EnquirySection settings={settings} content={content} sareeTypes={sareeTypes} />
     </>
   );
 }

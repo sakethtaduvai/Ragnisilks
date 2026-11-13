@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { formatIndianPhone, whatsappUrl } from "@ragni/shared";
+import { formatIndianPhone, sareeTypeOptions, whatsappUrl } from "@ragni/shared";
 import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
+import { getCategories, getStyles } from "@/server/services/catalogue.service";
 import { getContent } from "@/server/services/content.service";
 import { getSettings } from "@/server/services/settings.service";
 
@@ -24,8 +25,9 @@ function safeReelUrl(value: unknown): string | undefined {
 }
 
 export default async function EnquirePage({ searchParams }: Props) {
-  const [settings, content] = await Promise.all([getSettings(), getContent()]);
+  const [settings, content, categories, styles] = await Promise.all([getSettings(), getContent(), getCategories(), getStyles()]);
   const e = content.enquiry;
+  const sareeTypes = sareeTypeOptions(categories, styles, e.notSureLabel);
   const reelUrl = safeReelUrl((await searchParams).reel);
 
   return (
@@ -41,7 +43,7 @@ export default async function EnquirePage({ searchParams }: Props) {
             <li><a className="block py-3" href={settings.instagram} target="_blank" rel="noopener noreferrer">Instagram — DM to buy · @ragnisilks</a></li>
           </ul>
         </div>
-        <EnquiryForm whatsapp={settings.whatsapp} reelUrl={reelUrl} general title="Enquiry form" className="text-ink" />
+        <EnquiryForm whatsapp={settings.whatsapp} reelUrl={reelUrl} general sareeTypes={sareeTypes} occasions={e.occasions} title="Enquiry form" className="text-ink" />
       </div>
     </section>
   );
