@@ -31,8 +31,8 @@ export function ReelsSection({ reels, styles, settings, content }: { reels: Reel
             <FilterChip key={s.slug} href={`/reels?style=${s.slug}`} active={false}>{s.name}</FilterChip>
           ))}
         </nav>
-        <ul className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
-          {reels.slice(0, 8).map((r) => <li key={r.id}><ReelCard reel={r} /></li>)}
+        <ul className="reels-grid grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          {reels.slice(0, 8).map((r, i) => <li key={r.id} style={{ animationDelay: `${Math.min(i, 5) * 85}ms` }}><ReelCard reel={r} /></li>)}
         </ul>
         <div className="mt-12 flex justify-center">
           <LinkButton href="/reels" variant="outline">{c.seeAllLabel}</LinkButton>

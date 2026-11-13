@@ -1,5 +1,13 @@
 # Peacock header asset
 
+## Current welcome sequence
+
+The current asset is `apps/web/public/brand/peacock-dance.webp` (1152 × 1152, 636,694 bytes), generated with built-in imagegen. On opening or refreshing, an ivory full-screen welcome shows the peacock first. It opens its fan and dances, then the website is revealed and the bird shrinks into its measured perch beside the logo. Total sequence: 4.8 seconds. A Skip welcome button reveals the site immediately. Reduced motion skips the welcome. The background video keeps playing.
+
+Dance asset prompt: Create a photorealistic animation sprite sheet of this Indian blue peacock performing its courtship dance then folding its tail. Square image EXACTLY 3 columns and 3 rows, 9 equally sized square cells, no gutters, no borders, no labels. True transparent background. Full bird completely inside each cell with 10 percent transparent padding, consistent scale and feet baseline in every cell. Read left to right top to bottom. Frame1 front three-quarter view, tail half open. Frame2 fully opened spectacular circular emerald teal eyespot tail fan, blue bird centered in front. Frame3 same full fan bird leaning gently left beginning dance. Frame4 same fan bird leaning right stepping its right foot. Frame5 fan shivering slightly, bird upright left foot raised in graceful dance. Frame6 fan leaning left, feet both down. Frame7 fan begins folding, bird turning left. Frame8 tail mostly folded, left-facing bird. Frame9 bird left-facing standing calmly with fully folded long tail sweeping right, matching reference. Realistic feather anatomy, fine teal blue gold eyespots, studio photographic lighting. No scenery, no stage, no floor, no background, no text, no other birds. Every feather entirely within its own cell, identical camera and subject size.
+
+## Earlier assets
+
 Created with the built-in imagegen tool. Current asset: `apps/web/public/brand/peacock-flight.webp` (1152 × 1152, transparent WebP, 385,588 bytes). The nine poses animate two wingbeats, braking, and landing over 2.4 seconds on every page refresh, then hold the perched pose. Playback begins after the sprite has loaded. Reduced-motion preferences display the perched pose immediately.
 
 ## Flight sprite prompt

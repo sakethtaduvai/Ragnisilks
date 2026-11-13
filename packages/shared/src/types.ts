@@ -68,6 +68,8 @@ export interface Reel {
   platform: ReelPlatform;
   /** Public permalink, e.g. https://www.instagram.com/reel/ABC123/ */
   url: string;
+  /** Original uploaded reel, played directly without platform overlays. */
+  videoUrl?: string;
   caption?: string;
   thumbnailUrl?: string;
   sareeCode?: string;

@@ -53,7 +53,7 @@ export default async function ReelViewerPage({ params }: Props) {
 
         {/* Video */}
         <div className="order-1 w-full max-w-[432px] lg:order-2">
-          <ReelPlayer reel={reel} label={`${style?.name ?? "saree"} reel`} className="rounded-3xl shadow-2xl" priority />
+          <ReelPlayer reel={reel} label={`${style?.name ?? "saree"} reel`} className="rounded-3xl border border-cream/20" direct priority />
         </div>
 
         {/* Enquiry panel */}

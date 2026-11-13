@@ -50,8 +50,8 @@ export default async function ReelsPage({ searchParams }: Props) {
             {c.emptyText}
           </p>
         ) : (
-          <ul className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
-            {reels.map((r) => <li key={r.id}><ReelCard reel={r} /></li>)}
+          <ul key={active ?? "all"} className="reels-grid grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            {reels.map((r, i) => <li key={r.id} style={{ animationDelay: `${Math.min(i, 5) * 85}ms` }}><ReelCard reel={r} /></li>)}
           </ul>
         )}
       </div>

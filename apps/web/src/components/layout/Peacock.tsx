@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { createPortal } from "react-dom";
 
 /** Show the peacock welcome first, reveal the page, then perch beside the logo. */
 export function Peacock() {
@@ -62,7 +61,7 @@ export function Peacock() {
           <Image src="/brand/peacock-dance.webp" alt="" width={1152} height={1152} unoptimized priority className="peacock-perched-frame absolute left-0 top-0 h-[300%] w-[300%] max-w-none" />
         </span>
       </span>
-      {mounted && phase !== "done" && createPortal(
+      {mounted && phase !== "done" && (
         <div
           aria-hidden="true"
           className={`peacock-welcome pointer-events-none fixed z-[60] ${phase === "dance" ? "peacock-dancing" : "opacity-0"}`}
@@ -77,7 +76,7 @@ export function Peacock() {
               onError={() => setPhase("done")}
             />
           </div>
-        </div>, document.body,
+        </div>
       )}
     </>
   );
