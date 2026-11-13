@@ -2,6 +2,7 @@ import Link from "next/link";
 import { formatIndianPhone, whatsappUrl, type SiteContent, type SiteSettings } from "@ragni/shared";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
+import { Peacock } from "./Peacock";
 
 export function Header({ settings, content }: { settings: SiteSettings; content: SiteContent }) {
   const nav = content.header.nav;
@@ -22,10 +23,13 @@ export function Header({ settings, content }: { settings: SiteSettings; content:
           </span>
         </div>
       </div>
-      <header className="sticky top-0 z-30 border-b border-line bg-ivory/95 backdrop-blur">
-        <div className="mx-auto flex items-center justify-between gap-6 px-4 py-4 md:px-10 xl:px-20">
-          <Logo />
-          <nav aria-label="Primary" className="hidden gap-8 text-[15px] font-medium lg:flex">
+      <header className="sticky top-0 z-50 border-b border-line bg-ivory/95">
+        <div className="mx-auto flex items-center justify-between gap-2 px-4 py-4 md:gap-4 md:px-10 xl:px-20">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <Logo className="gap-2 sm:gap-3 [&_.font-wordmark]:text-[18px] sm:[&_.font-wordmark]:text-[28px] [&>img]:h-9 sm:[&>img]:h-[52px]" />
+            <Peacock />
+          </div>
+          <nav aria-label="Primary" className="hidden gap-4 text-[15px] font-medium lg:flex xl:gap-8">
             {nav.map((item) => (
               <Link key={item.label} href={item.href} className="py-2.5 text-ink hover:text-gold-text">
                 {item.label}

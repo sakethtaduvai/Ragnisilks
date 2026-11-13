@@ -4,9 +4,9 @@ import { BRAND } from "@ragni/shared";
 import { cn } from "@/lib/cn";
 
 /** Gopuram mark + RAGNI SILKS wordmark + Telugu name, matching the shop's logo. */
-export function Logo({ light, compact }: { light?: boolean; compact?: boolean }) {
+export function Logo({ light, compact, className }: { light?: boolean; compact?: boolean; className?: string }) {
   return (
-    <Link href="/" aria-label={`${BRAND.name} home`} className="flex items-end gap-3">
+    <Link href="/" aria-label={`${BRAND.name} home`} className={cn("flex items-end gap-3", className)}>
       <Image
         src={light ? "/brand/mark-cream.png" : "/brand/mark-brown.png"}
         alt=""
