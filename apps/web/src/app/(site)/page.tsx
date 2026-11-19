@@ -34,7 +34,7 @@ export default async function HomePage() {
   return (
     <>
       <Hero sarees={newArrivals} heroReel={heroReel} whatsapp={settings.whatsapp} content={content} />
-      <CollectionMarquee categories={categories} />
+      {primaryCategory(categories) && <CollectionMarquee styles={styles} />}
       <CollectionSection categories={categories} styles={styles} content={content} />
       <NewArrivals sarees={newArrivals} showPrice={settings.showPrices} whatsapp={settings.whatsapp} content={content} />
       <ReelsSection reels={reels} styles={styles} settings={settings} content={content} />

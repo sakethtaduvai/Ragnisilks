@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { reelEmbedUrl, type Reel } from "@ragni/shared";
 import { Icon } from "@/components/ui/Icon";
 import { Badge } from "@/components/ui/Placeholder";
@@ -14,6 +14,26 @@ import { cn } from "@/lib/cn";
 export function ReelPlayer({ reel, label, className, priority, direct = false }: { reel: Reel; label?: string; className?: string; priority?: boolean; direct?: boolean }) {
   const [playing, setPlaying] = useState(false);
   const [replay, setReplay] = useState(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !("IntersectionObserver" in window)) return;
+    let visible = false;
+    const sync = () => {
+      if (visible && !document.hidden) void video.play().catch(() => undefined);
+      else video.pause();
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = (entry?.intersectionRatio ?? 0) >= 0.4;
+      sync();
+    }, { threshold: 0.4 });
+    observer.observe(video);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [reel.videoUrl]);
   const embed = reelEmbedUrl(reel);
   const instagramVideoOnly = !reel.videoUrl && direct && reel.platform === "instagram" && Boolean(embed);
 
@@ -22,6 +42,8 @@ export function ReelPlayer({ reel, label, className, priority, direct = false }:
       {reel.videoUrl ? (
         <video
           key={reel.videoUrl}
+          ref={videoRef}
+          muted
           src={reel.videoUrl}
           aria-label={label ?? "Ragni Silks reel"}
           className="absolute inset-0 size-full bg-black object-contain"
@@ -84,3 +106,4 @@ export function ReelPlayer({ reel, label, className, priority, direct = false }:
     </div>
   );
 }
+
