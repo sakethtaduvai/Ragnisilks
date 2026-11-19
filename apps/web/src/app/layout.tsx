@@ -8,7 +8,7 @@ import "@fontsource/cormorant-garamond/600-italic.css";
 import "@fontsource/jost/400.css";
 import "@fontsource/jost/500.css";
 import "@fontsource/jost/600.css";
-import "@fontsource/rozha-one/400.css";
+import "@fontsource/inter/700.css";
 import "@fontsource/noto-serif-telugu/600.css";
 import "./globals.css";
 

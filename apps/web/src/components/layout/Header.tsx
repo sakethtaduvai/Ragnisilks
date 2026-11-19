@@ -2,7 +2,7 @@ import Link from "next/link";
 import { formatIndianPhone, whatsappUrl, type SiteContent, type SiteSettings } from "@ragni/shared";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
-import { Peacock } from "./Peacock";
+import { TempleWelcome } from "./TempleWelcome";
 import { CartTrigger } from "@/components/cart/CartControls";
 import { PrimaryNav } from "./PrimaryNav";
 
@@ -25,12 +25,13 @@ export function Header({ settings, content }: { settings: SiteSettings; content:
           </span>
         </div>
       </div>
+      <TempleWelcome />
       <header className="sticky top-0 z-50 border-b border-line bg-ivory/95">
         <div className="mx-auto flex items-center justify-between gap-2 px-4 py-4 md:gap-4 md:px-10 xl:px-20">
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <Logo className="gap-2 sm:gap-3 [&_.font-wordmark]:text-[18px] sm:[&_.font-wordmark]:text-[28px] [&>img]:h-9 sm:[&>img]:h-[52px]" />
           </div>
-          <Peacock />
+
           <PrimaryNav items={nav} />
           <Link
             href="/enquire"

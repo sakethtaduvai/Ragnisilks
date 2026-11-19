@@ -23,7 +23,7 @@
 
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Jost", system-ui, sans-serif;
-  --font-wordmark: "Rozha One", Georgia, serif;
+  --font-wordmark: "Inter", system-ui, sans-serif;
   --font-telugu: "Noto Serif Telugu", serif;
 }
 
@@ -295,3 +295,18 @@
 @keyframes silk-drift { to { transform:translateX(4%) rotate(3deg); } }
 @media(max-width:799px) { .silk-hero { grid-template-columns:1fr; } .silk-copy { padding:36px 6vw 26px; } .silk-store { margin-top:22px; } .silk-lookbook { min-height:clamp(330px,90vw,510px); } }
 @media(prefers-reduced-motion:reduce) { .silk-copy::before { animation:none; } .silk-frame,.silk-frame img { transition:none; transform:none; } }
+
+.temple-welcome { position:fixed; inset:0; z-index:150; display:grid; place-items:center; overflow:hidden; background:linear-gradient(115deg,#fbf7ee,#f4edde 53%,#faf6ec); animation:temple-curtain 4.15s both; }
+.temple-lockup { width:min(84vw,550px); position:relative; aspect-ratio:3.15; }
+.temple-mark { position:absolute; left:0; top:50%; width:32%; aspect-ratio:769/735; animation:temple-settle .65s 2.12s ease-in-out both; }
+.temple-tier { position:absolute; inset:0; background:url("/brand/mark-brown.png") center/100% 100% no-repeat; clip-path:inset(var(--top) 0 var(--bottom)); mask-image:linear-gradient(#000,#000); mask-repeat:no-repeat; mask-position:var(--origin) center; animation:temple-ink .38s var(--delay) ease-out both; }
+.temple-tier:first-child { mask-position:center; animation-duration:.72s; }
+.temple-name { position:absolute; left:37%; right:0; top:50%; transform:translateY(-42%); display:grid; color:#402315; animation:temple-lettering .65s 2.4s both; }
+.temple-name strong { font-size:clamp(25px,6.5vw,49px); letter-spacing:.08em; line-height:1.1; white-space:nowrap; }
+.temple-name span { justify-self:end; color:#876329; margin-top:.55em; font-size:clamp(13px,2.6vw,22px); }
+.temple-skip { position:absolute; bottom:max(5vh,20px); min-height:44px; padding:0 18px; color:#674c36; font-size:.85rem; }
+@keyframes temple-ink { from { mask-size:0% 100%; } to { mask-size:100% 100%; } }
+@keyframes temple-settle { from { transform:translate(106.25%,-50%); } to { transform:translate(0,-50%); } }
+@keyframes temple-lettering { from { opacity:0; clip-path:inset(0 100% 0 0); } to { opacity:1; clip-path:inset(0); } }
+@keyframes temple-curtain { 0%,82% { opacity:1; } 100% { opacity:0; visibility:hidden; } }
+@media(prefers-reduced-motion:reduce) { .temple-welcome { display:none; } }

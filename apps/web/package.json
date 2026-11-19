@@ -11,9 +11,9 @@
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
     "@fontsource/jost": "^5.3.0",
     "@fontsource/noto-serif-telugu": "^5.3.0",
-    "@fontsource/rozha-one": "^5.3.0",
     "@ragni/shared": "*",
     "@sanity/client": "^8.9.0",
     "@sanity/image-url": "^2.1.1",

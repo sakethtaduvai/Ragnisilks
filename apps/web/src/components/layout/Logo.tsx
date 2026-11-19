@@ -18,7 +18,7 @@ export function Logo({ light, compact, className }: { light?: boolean; compact?:
       <span className="flex flex-col">
         <span
           className={cn(
-            "font-wordmark leading-none tracking-[0.08em]",
+            "font-wordmark font-bold leading-none tracking-[0.08em]",
             compact ? "text-xl" : "text-[28px]",
             light ? "text-cream" : "text-brown-800",
           )}
