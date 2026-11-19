@@ -74,51 +74,112 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* The welcome dances in the viewport, then lands at the measured logo position. */
-.peacock-perched-frame { transform: translate(-66.666667%, -66.666667%); }
-.peacock-welcome { transform-origin: top left; }
-.peacock-curtain-reveal { animation: peacock-reveal-page 4.8s linear both; }
+/* Layered peacock cutouts: continuous feather articulation, no sprite jumps. */
+.peacock-silk-stage {
+  --peacock-intro-duration: 7s;
+  background: #291016;
+}
+.launch-silk {
+  background:
+    radial-gradient(ellipse at 50% 43%, #c28c6333 0%, transparent 44%),
+    repeating-linear-gradient(112deg, #210c13 0%, #4a182a 12%, #713345 18%, #3b1421 24%, #240d15 34%);
+  background-size: 100% 100%, 160% 100%;
+  animation: silk-flow 12s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.launch-weave {
+  opacity: .13;
+  background:
+    repeating-linear-gradient(0deg, #ebcf980f 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, #ebcf981a 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at 50% 45%, #efca8c55, transparent 55%);
+}
+.launch-zari {
+  width: 8px;
+  opacity: .38;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 7px, #dfb568 7px 8px, transparent 8px 15px),
+    linear-gradient(90deg, #ac7833, #f1d895, #ac7833);
+  mask-image: linear-gradient(transparent, black 24%, black 76%, transparent);
+}
+.launch-zari-right { transform: scaleX(-1); }
+.welcome-logo-motion { opacity: 0; }
+.welcome-logo-enter { animation: logo-unfurl 1.25s cubic-bezier(.16,1,.3,1) .7s both; }
+.welcome-logo-enter > a > img { animation: logo-mark-reveal 1.3s ease-out .6s both; }
+.welcome-logo-enter .font-wordmark {
+  background: linear-gradient(100deg, #f6ecdc 25%, #f9dfa0 44%, #fff8df 50%, #e2be73 56%, #f6ecdc 75%);
+  background-size: 250% 100%;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: logo-zari-glint 2.8s ease-in-out 1.4s both;
+}
+.welcome-logo-enter .welcome-logo-thread { animation: logo-thread-weave 1.2s ease-out 1.2s both; }
+@keyframes silk-flow {
+  from { transform: translate3d(-2%, -1%, 0) rotate(-3deg); }
+  to { transform: translate3d(3%, 2%, 0) rotate(2deg); }
+}
+@keyframes logo-unfurl {
+  from { opacity: 0; transform: translateY(14px); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes logo-mark-reveal {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes logo-zari-glint {
+  from { background-position: 100% 50%; }
+  to { background-position: 0% 50%; }
+}
+@keyframes logo-thread-weave {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+.peacock-welcome { transform-origin: center; }
+.peacock-curtain-reveal { animation: peacock-reveal-page var(--peacock-intro-duration) linear both; }
+.peacock-pending-art { transform: translateY(-3%); }
+.peacock-plume {
+  position: absolute; left: 50%; bottom: 22%; width: 22%; height: 65%;
+  margin-left: -11%; transform-origin: 50% 100%; transform: rotate(0deg) scaleY(.92);
+}
+.peacock-plume::after {
+  content: ''; position: absolute; inset: 0;
+  background: url('/brand/peacock-feather-v2.webp') center bottom / 100% 100% no-repeat;
+  transform-origin: 50% 100%;
+}
+.peacock-plume-inner { width: 15%; height: 44%; margin-left: -7.5%; z-index: 1; }
+.peacock-dancing .peacock-plume { animation: peacock-fan-display var(--peacock-intro-duration) cubic-bezier(.4,0,.2,1) both; }
+.peacock-dancing .peacock-plume::after { animation: peacock-feather-shimmer .28s ease-in-out 1.5s 9 alternate; animation-delay: calc(1.5s + var(--flutter-delay)); }
+.peacock-dancing .peacock-art { transform-origin: 50% 90%; animation: peacock-display-dance 1.25s ease-in-out 1.3s 2; }
+.peacock-dancing .peacock-body { transform-origin: 50% 92%; animation: peacock-neck-bow 1.25s ease-in-out 1.3s 2; }
+@keyframes peacock-fan-display {
+  0% { transform: rotate(0deg) scaleY(.92); }
+  24%, 66% { transform: rotate(var(--fan-angle)) scaleY(1); }
+  82%, 100% { transform: rotate(0deg) scaleY(.92); }
+}
+@keyframes peacock-feather-shimmer {
+  from { transform: rotate(-.7deg) scaleX(.98); }
+  to { transform: rotate(.7deg) scaleX(1.02); }
+}
+@keyframes peacock-display-dance {
+  0%,100% { transform: translateX(0) rotate(0deg) translateY(0); }
+  25% { transform: translateX(-10px) rotate(-2deg) translateY(-2px); }
+  50% { transform: translateX(0) rotate(0deg) translateY(-5px); }
+  75% { transform: translateX(10px) rotate(2deg) translateY(-2px); }
+}
+@keyframes peacock-neck-bow {
+  0%,100% { transform: rotate(0deg); }
+  35% { transform: rotate(3deg) scaleY(.98); }
+  70% { transform: rotate(-2deg); }
+}
 @keyframes peacock-reveal-page {
-  0%, 64% { opacity: 1; visibility: visible; }
-  82%, 100% { opacity: 0; visibility: hidden; }
-}
-.peacock-dancing { animation: peacock-welcome-land 4.8s linear both; }
-.peacock-dancing .peacock-dance-body {
-  transform-origin: 50% 90%;
-  animation: peacock-dance-sway 1.1s ease-in-out 3;
-}
-.peacock-dancing .peacock-dance-frames {
-  animation: peacock-dance-poses 4.8s steps(1, end) both;
-}
-@keyframes peacock-welcome-land {
-  0% { opacity: 1; transform: translateY(14px) scale(.94); }
-  8%, 64% { opacity: 1; transform: translate(0, 0) scale(1); }
-  77% { opacity: 1; transform: translate(calc(var(--peacock-x) * .45), calc(var(--peacock-y) * .65)) scale(.7); }
-  96%, 100% { opacity: 1; transform: translate(var(--peacock-x), var(--peacock-y)) scale(var(--peacock-scale)); }
-}
-@keyframes peacock-dance-sway {
-  0%, 100% { transform: rotate(0deg) translateY(0); }
-  25% { transform: rotate(-3deg) translateY(-3px); }
-  50% { transform: rotate(0deg) translateY(-5px); }
-  75% { transform: rotate(3deg) translateY(-2px); }
-}
-@keyframes peacock-dance-poses {
-  0% { transform: translate(0, 0); }
-  8%, 32%, 56% { transform: translate(-33.333333%, 0); }
-  14%, 38%, 62% { transform: translate(-66.666667%, 0); }
-  20%, 44% { transform: translate(0, -33.333333%); }
-  26%, 50% { transform: translate(-33.333333%, -33.333333%); }
-  68% { transform: translate(-66.666667%, -33.333333%); }
-  74% { transform: translate(0, -66.666667%); }
-  82% { transform: translate(-33.333333%, -66.666667%); }
-  90%, 100% { transform: translate(-66.666667%, -66.666667%); }
+  0%, 90% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .reels-grid > li { animation: none; }
   .reel-card { transition: none; }
   .reel-card:hover { transform: none; }
-  .peacock-welcome { display: none; }
-  .peacock-curtain { display: none; }
-  .peacock-perch { opacity: 1; }
+  .peacock-welcome, .peacock-curtain { display: none; }
   html { scroll-behavior: auto; }
 }
