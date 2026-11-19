@@ -47,6 +47,8 @@ export function EnquiryForm({ whatsapp, sareeCode, sareeName, reelUrl, general, 
       return typeof v === "string" && v !== "" ? v : undefined;
     };
 
+    // Open the WhatsApp tab inside the click (so it isn't blocked as a pop-up), fill it in after saving.
+    const tab = replyVia === "whatsapp" ? window.open("", "_blank") : null;
     setStatus({ kind: "sending" });
     setErrors({});
     const result = await sendEnquiry({
@@ -65,7 +67,14 @@ export function EnquiryForm({ whatsapp, sareeCode, sareeName, reelUrl, general, 
     });
     if (result.ok) {
       setStatus({ kind: "sent", via: replyVia });
+      if (tab) {
+        // Include what the customer typed, so the chat opens with their full enquiry.
+        const typed = text("message");
+        const body = typed && typed !== prefilled ? `${prefilled}\n\n${typed}` : prefilled;
+        tab.location.href = whatsappUrl(whatsapp, `${body}\n\n— ${text("name") ?? ""}`);
+      }
     } else {
+      tab?.close();
       if (result.fields) setErrors(result.fields);
       setStatus({ kind: "error", message: result.message });
     }

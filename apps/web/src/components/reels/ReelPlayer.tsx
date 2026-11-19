@@ -65,7 +65,7 @@ export function ReelPlayer({ reel, label, className, priority, direct = false }:
           allowFullScreen
           loading={priority ? "eager" : "lazy"}
           referrerPolicy="strict-origin-when-cross-origin"
-          sandbox="allow-scripts allow-same-origin allow-popups allow-presentation"
+          sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation"
         />
       ) : direct ? (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center text-cream">
