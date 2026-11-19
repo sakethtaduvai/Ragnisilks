@@ -6,6 +6,7 @@ import { Icon } from "@/components/ui/Icon";
 import { SareeMedia } from "@/components/ui/Placeholder";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { collectionHref } from "@/lib/url";
+import { Reveal } from "@/components/ui/Reveal";
 
 export function CollectionSection({ categories, styles, content }: { categories: Category[]; styles: Style[]; content: SiteContent }) {
   const main = primaryCategory(categories);
@@ -27,7 +28,7 @@ export function CollectionSection({ categories, styles, content }: { categories:
       />
 
       {main ? (
-        <div className="grid grid-cols-1 items-stretch gap-8 rounded-[28px] border border-line bg-sand p-5 md:p-8 lg:grid-cols-2 lg:gap-12">
+        <Reveal className="collection-feature grid grid-cols-1 items-stretch gap-8 rounded-[28px] border border-line bg-sand p-5 md:p-8 lg:grid-cols-2 lg:gap-12">
           <Link href={collectionHref(main.slug)} aria-label={`Shop all ${main.name}`}>
             <SareeMedia
               tone={main.tone}
@@ -35,7 +36,7 @@ export function CollectionSection({ categories, styles, content }: { categories:
               label=""
               src={main.imageUrl}
               alt={main.name}
-              className="h-full min-h-[420px] rounded-[20px]"
+              className="h-full w-full min-w-0 rounded-[20px] md:min-h-[420px]"
             />
           </Link>
           <div className="flex min-w-0 flex-col justify-center">
@@ -47,7 +48,7 @@ export function CollectionSection({ categories, styles, content }: { categories:
                 <li key={s.slug}>
                   <Link
                     href={collectionHref(main.slug, { style: s.slug })}
-                    className="flex min-h-[52px] items-center gap-2.5 rounded-2xl border border-line bg-ivory px-3 py-2.5 text-[15px] font-medium hover:border-brown-800"
+                    className="style-tile flex min-h-[52px] items-center gap-2.5 rounded-2xl border border-line bg-ivory px-3 py-2.5 text-[15px] font-medium hover:border-brown-800"
                   >
                     <span className="size-7 flex-none rounded-full shadow-[inset_0_-5px_0_var(--color-zari)]" style={{ backgroundColor: s.tone }} />
                     {s.name}
@@ -57,7 +58,7 @@ export function CollectionSection({ categories, styles, content }: { categories:
             </ul>
             <LinkButton href={collectionHref(main.slug)} className="mt-6 self-start">{c.shopAllLabel} {main.name}</LinkButton>
           </div>
-        </div>
+        </Reveal>
       ) : null}
 
     </section>
@@ -70,7 +71,7 @@ export function NewArrivals({ sarees, showPrice, whatsapp, content }: { sarees: 
     <section aria-labelledby="new-h" className="border-t border-line">
       <div className="mx-auto px-4 pb-24 pt-20 md:px-10 xl:px-20">
         <SectionHeading id="new-h" eyebrow={content.newArrivals.eyebrow} title={content.newArrivals.title} className="mb-10" />
-        <ul className="grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3 lg:grid-cols-5">
+        <ul className="grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
           {sarees.slice(0, 10).map((s) => (
             <li key={s.code}><SareeCard saree={s} showPrice={showPrice} whatsapp={whatsapp} compact /></li>
           ))}

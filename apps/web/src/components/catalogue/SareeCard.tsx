@@ -9,6 +9,8 @@ import {
 } from "@ragni/shared";
 import { Icon } from "@/components/ui/Icon";
 import { Badge, SareeMedia } from "@/components/ui/Placeholder";
+import { AddToCart } from "@/components/cart/CartControls";
+import { Reveal } from "@/components/ui/Reveal";
 
 interface Props {
   saree: Saree;
@@ -27,7 +29,7 @@ export function SareeCard({ saree, showPrice, whatsapp, view = "photos", compact
   const reels = view === "reels";
 
   return (
-    <article className="flex flex-col gap-3">
+    <Reveal as="article" className="saree-card flex h-full flex-col gap-3">
       <Link href={href} aria-label={`View saree ${saree.code}: ${typeLabel}`}>
         <SareeMedia
           tone={saree.tone}
@@ -57,6 +59,7 @@ export function SareeCard({ saree, showPrice, whatsapp, view = "photos", compact
           <span className="mt-1 text-sm font-medium text-gold-text">Price on enquiry</span>
         )}
       </div>
+      <div className="mt-auto pt-1"><AddToCart saree={saree} showPrice={showPrice} /></div>
       {compact ? null : (
         <div className="flex gap-2">
           <Link
@@ -76,6 +79,6 @@ export function SareeCard({ saree, showPrice, whatsapp, view = "photos", compact
           </a>
         </div>
       )}
-    </article>
+    </Reveal>
   );
 }

@@ -3,6 +3,8 @@ import { formatIndianPhone, whatsappUrl, type SiteContent, type SiteSettings } f
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { Peacock } from "./Peacock";
+import { CartTrigger } from "@/components/cart/CartControls";
+import { PrimaryNav } from "./PrimaryNav";
 
 export function Header({ settings, content }: { settings: SiteSettings; content: SiteContent }) {
   const nav = content.header.nav;
@@ -29,20 +31,14 @@ export function Header({ settings, content }: { settings: SiteSettings; content:
             <Logo className="gap-2 sm:gap-3 [&_.font-wordmark]:text-[18px] sm:[&_.font-wordmark]:text-[28px] [&>img]:h-9 sm:[&>img]:h-[52px]" />
           </div>
           <Peacock />
-          <nav aria-label="Primary" className="hidden gap-4 text-[15px] font-medium lg:flex xl:gap-8">
-            {nav.map((item) => (
-              <Link key={item.label} href={item.href} className="py-2.5 text-ink hover:text-gold-text">
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+          <PrimaryNav items={nav} />
           <Link
             href="/enquire"
             className="hidden rounded-full bg-brown-800 px-6 py-3.5 text-[15px] font-semibold text-cream hover:bg-brown-700 sm:inline-flex"
           >
             {content.header.ctaLabel}
           </Link>
-          <MobileMenu items={nav} ctaLabel={content.header.ctaLabel} />
+          <div className="flex items-center gap-2"><CartTrigger /><MobileMenu items={nav} ctaLabel={content.header.ctaLabel} /></div>
         </div>
       </header>
     </>

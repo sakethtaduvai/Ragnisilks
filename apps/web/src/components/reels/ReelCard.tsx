@@ -3,6 +3,7 @@ import { findStyle, type Reel } from "@ragni/shared";
 import { Icon } from "@/components/ui/Icon";
 import { Badge } from "@/components/ui/Placeholder";
 import { ReelPlayer } from "./ReelPlayer";
+import { Reveal } from "@/components/ui/Reveal";
 
 /** Reel tile (design: reels grid). Tapping opens the reel viewer, where the enquiry carries this reel. */
 export function ReelCard({ reel }: { reel: Reel }) {
@@ -10,7 +11,7 @@ export function ReelCard({ reel }: { reel: Reel }) {
   const href = `/reels/${reel.id}`;
 
   return (
-    <article className="reel-card flex h-full flex-col overflow-hidden rounded-[20px] border border-line-strong/60 bg-ivory p-1">
+    <Reveal as="article" className="reel-card flex h-full flex-col overflow-hidden rounded-[20px] border border-line-strong/60 bg-ivory p-1">
       <ReelPlayer reel={reel} label={`${style?.name ?? "saree"} reel`} direct className="rounded-[16px]" />
       <div className="flex flex-col gap-3.5 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
@@ -28,6 +29,6 @@ export function ReelCard({ reel }: { reel: Reel }) {
           Enquire about this saree
         </Link>
       </div>
-    </article>
+    </Reveal>
   );
 }

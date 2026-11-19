@@ -12,6 +12,7 @@ import { SareeCard } from "@/components/catalogue/SareeCard";
 import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
 import { ReelCard } from "@/components/reels/ReelCard";
 import { SareeGallery } from "@/components/saree/SareeGallery";
+import { AddToCart } from "@/components/cart/CartControls";
 import { collectionHref } from "@/lib/url";
 import { getCategories, getRelated, getSaree } from "@/server/services/catalogue.service";
 import { getReelsForSaree } from "@/server/services/reel.service";
@@ -92,6 +93,7 @@ export default async function SareePage({ params }: Props) {
             ) : null}
           </div>
 
+          <AddToCart saree={saree} showPrice={settings.showPrices} />
           <div id="enquire" className="scroll-mt-28">
             <EnquiryForm whatsapp={settings.whatsapp} sareeCode={saree.code} sareeName={saree.name} reelUrl={reels[0]?.url} className="border border-line shadow-lg" />
           </div>

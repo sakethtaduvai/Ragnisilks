@@ -1,4 +1,6 @@
 const PATHS = {
+  bag: <><path d="M5 7h14l1 14H4L5 7Z" /><path d="M8 8V6a4 4 0 0 1 8 0v2" /></>,
+  check: <path d="m5 12 4 4L19 6" />,
   play: <path d="M8 5v14l11-7z" fill="currentColor" stroke="none" />,
   chat: <path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z" />,
   phone: (

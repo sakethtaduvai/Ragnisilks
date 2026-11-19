@@ -1,4 +1,5 @@
 import { cn } from "@/lib/cn";
+import { Reveal } from "./Reveal";
 
 interface Props {
   eyebrow: string;
@@ -12,7 +13,7 @@ interface Props {
 
 export function SectionHeading({ eyebrow, title, intro, id, light, action, className }: Props) {
   return (
-    <div className={cn("mb-12 flex flex-wrap items-end justify-between gap-6", className)}>
+    <Reveal className={cn("section-heading mb-12 flex flex-wrap items-end justify-between gap-6", className)}>
       <div className="max-w-2xl">
         <p className={cn("eyebrow", light ? "text-gold" : "text-gold-text")}>{eyebrow}</p>
         <h2
@@ -29,6 +30,6 @@ export function SectionHeading({ eyebrow, title, intro, id, light, action, class
         ) : null}
       </div>
       {action}
-    </div>
+    </Reveal>
   );
 }

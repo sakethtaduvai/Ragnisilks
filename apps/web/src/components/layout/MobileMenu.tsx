@@ -25,11 +25,11 @@ export function MobileMenu({ items, ctaLabel }: { items: { href: string; label: 
         <Icon name={open ? "close" : "menu"} size={24} />
       </button>
       {open ? (
-        <nav id="mobile-nav" aria-label="Mobile" className="absolute inset-x-0 top-full border-b border-line bg-ivory px-4 pb-6 shadow-lg">
+        <nav id="mobile-nav" aria-label="Mobile" className="mobile-menu-enter absolute inset-x-0 top-full max-h-[calc(100dvh-90px)] overflow-y-auto border-b border-line bg-ivory px-4 pb-6 shadow-lg">
           <ul className="flex flex-col">
             {items.map((item) => (
               <li key={item.label}>
-                <Link href={item.href} className="block border-b border-line py-4 text-lg font-medium text-ink">
+                <Link href={item.href} onClick={() => setOpen(false)} aria-current={!item.href.includes("#") && pathname === item.href ? "page" : undefined} className="mobile-nav-link block border-b border-line py-4 text-lg font-medium text-ink">
                   {item.label}
                 </Link>
               </li>

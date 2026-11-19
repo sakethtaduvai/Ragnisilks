@@ -10,6 +10,10 @@ export const getContent = cache(async (): Promise<SiteContent> => {
   if (!features.sanity) return DEFAULT_CONTENT;
   const remote = await sanityFetch<Record<string, unknown> | null>(contentQuery, {}, ["siteContent"]);
   const content = mergeContent(DEFAULT_CONTENT, remote);
+  // Replace the former default promise now that customers can save a cart.
+  if (content.how.intro === "No carts, no checkout forms. Just the saree you saw, and a conversation with our team.") {
+    content.how.intro = DEFAULT_CONTENT.how.intro;
+  }
   // Footage uploaded in the admin panel replaces the built-in clip.
   if (typeof remote?.heroVideoUrl === "string" && remote.heroVideoUrl.trim()) {
     content.hero.videoUrl = remote.heroVideoUrl;

@@ -164,7 +164,7 @@ export const DEFAULT_CONTENT: SiteContent = {
   },
   how: {
     title: "From a reel to your wardrobe",
-    intro: "No carts, no checkout forms. Just the saree you saw, and a conversation with our team.",
+    intro: "Save the sarees you love in your cart, then enquire about your selection with our team.",
     steps: [
       { title: "Watch", text: "Browse reels by weave or occasion. Every video shows an actual saree from our store." },
       {

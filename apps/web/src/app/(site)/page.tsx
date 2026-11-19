@@ -1,6 +1,7 @@
 import { primaryCategory, sareeTypeOptions } from "@ragni/shared";
 import { CollectionSection, NewArrivals } from "@/components/home/CollectionSection";
 import { Hero } from "@/components/home/Hero";
+import { CollectionMarquee } from "@/components/home/CollectionMarquee";
 import {
   EnquirySection,
   HowItWorks,
@@ -33,6 +34,7 @@ export default async function HomePage() {
   return (
     <>
       <Hero heroReel={heroReel} whatsapp={settings.whatsapp} content={content} />
+      <CollectionMarquee categories={categories} />
       <CollectionSection categories={categories} styles={styles} content={content} />
       <NewArrivals sarees={newArrivals} showPrice={settings.showPrices} whatsapp={settings.whatsapp} content={content} />
       <ReelsSection reels={reels} styles={styles} settings={settings} content={content} />
