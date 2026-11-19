@@ -1,13 +1,34 @@
 import Image from "next/image";
-import { whatsappUrl, type Reel, type SiteContent } from "@ragni/shared";
+import { whatsappUrl, type Saree, type Reel, type SiteContent } from "@ragni/shared";
 import { LinkButton } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { ReelPlayer } from "@/components/reels/ReelPlayer";
 import { LoomAnimation } from "./LoomAnimation";
 import { HeroVideo } from "./HeroVideo";
 
-export function Hero({ heroReel, whatsapp, content }: { heroReel?: Reel; whatsapp: string; content: SiteContent }) {
+import { SilkLookbook } from "./SilkLookbook";
+
+export function Hero({ sarees, heroReel, whatsapp, content }: { sarees: Saree[]; heroReel?: Reel; whatsapp: string; content: SiteContent }) {
   const { hero } = content;
+  if (hero.visual === "video" && (!hero.videoUrl || hero.videoUrl === "/media/saree-weaving.mp4")) {
+    const looks = sarees.flatMap(s => s.images[0]?.url ? [{
+      image: s.images[0].url, name: s.name, alt: s.images[0].alt || s.name, href: `/sarees/${s.code}`,
+    }] : []).slice(0, 4);
+    return (
+      <section className="silk-hero" aria-label="Introduction">
+        <div className="silk-copy">
+          <p className="eyebrow text-gold">{content.tagline}</p>
+          <h1 className="font-display">{hero.headlineStart} <em>{hero.headlineAccent}</em></h1>
+          <div className="relative mt-7 flex flex-wrap items-center gap-5">
+            <LinkButton variant="gold" href="#weaves">Explore the sarees <span aria-hidden="true">↓</span></LinkButton>
+            <a className="silk-reels-link" href="#reels"><Icon name="play" size={16} /> {hero.primaryCta}</a>
+          </div>
+          <div className="silk-store">{hero.stats.map(s => s.title).join(" · ")}</div>
+        </div>
+        <SilkLookbook looks={looks.length ? looks : [{ image: "/sarees/saree-1.jpg", alt: "Saree from the collection", name: content.collection.eyebrow, href: "#weaves" }]} />
+      </section>
+    );
+  }
   // "video": the footage fills the whole banner behind the text; the other choices sit beside it.
   const backdrop = hero.visual === "video" && Boolean(hero.videoUrl);
   return (
@@ -55,3 +76,4 @@ export function Hero({ heroReel, whatsapp, content }: { heroReel?: Reel; whatsap
     </section>
   );
 }
+

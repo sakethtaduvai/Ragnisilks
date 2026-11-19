@@ -33,7 +33,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero heroReel={heroReel} whatsapp={settings.whatsapp} content={content} />
+      <Hero sarees={newArrivals} heroReel={heroReel} whatsapp={settings.whatsapp} content={content} />
       <CollectionMarquee categories={categories} />
       <CollectionSection categories={categories} styles={styles} content={content} />
       <NewArrivals sarees={newArrivals} showPrice={settings.showPrices} whatsapp={settings.whatsapp} content={content} />
@@ -46,3 +46,4 @@ export default async function HomePage() {
     </>
   );
 }
+
