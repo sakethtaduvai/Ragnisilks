@@ -6,6 +6,7 @@ import { enquiryMessage, whatsappUrl } from "@ragni/shared";
 import { sendEnquiry } from "@/api/clients/enquiries";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/cn";
+import { siteUrl } from "@/lib/env";
 
 interface Props {
   whatsapp: string;
@@ -30,7 +31,12 @@ export function EnquiryForm({ whatsapp, sareeCode, sareeName, reelUrl, general, 
   const id = useId();
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const prefilled = enquiryMessage({ sareeCode, sareeName, reelUrl });
+  const prefilled = enquiryMessage({
+    sareeCode,
+    sareeName,
+    reelUrl,
+    pageUrl: sareeCode ? `${siteUrl}/sarees/${sareeCode}` : undefined,
+  });
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();

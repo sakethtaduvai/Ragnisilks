@@ -41,10 +41,12 @@ export function whatsappUrl(whatsappNumber: string, text?: string): string {
   return text ? `${base}?text=${encodeURIComponent(text)}` : base;
 }
 
-export function enquiryMessage(opts: { sareeName?: string; sareeCode?: string; reelUrl?: string }): string {
+export function enquiryMessage(opts: { sareeName?: string; sareeCode?: string; reelUrl?: string; pageUrl?: string }): string {
   const parts = ["Hi Ragni Silks,"];
   if (opts.sareeCode) {
     parts.push(`I'm interested in ${opts.sareeName ?? "the saree"} (${opts.sareeCode}).`);
+    // WhatsApp shows the saree photo as a preview of this link.
+    if (opts.pageUrl) parts.push(`\n${opts.pageUrl}\n`);
   } else if (opts.reelUrl) {
     parts.push("I liked the saree in this reel:");
     parts.push(opts.reelUrl);

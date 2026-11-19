@@ -7,6 +7,7 @@ import {
   whatsappUrl,
   type Saree,
 } from "@ragni/shared";
+import { siteUrl } from "@/lib/env";
 import { Icon } from "@/components/ui/Icon";
 import { Badge, SareeMedia } from "@/components/ui/Placeholder";
 import { AddToCart } from "@/components/cart/CartControls";
@@ -69,7 +70,7 @@ export function SareeCard({ saree, showPrice, whatsapp, view = "photos", compact
             Enquire
           </Link>
           <a
-            href={whatsappUrl(whatsapp, enquiryMessage({ sareeName: saree.name, sareeCode: saree.code }))}
+            href={whatsappUrl(whatsapp, enquiryMessage({ sareeName: saree.name, sareeCode: saree.code, pageUrl: `${siteUrl}/sarees/${saree.code}` }))}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Ask about saree ${saree.code} on WhatsApp`}

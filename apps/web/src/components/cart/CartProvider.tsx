@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { whatsappUrl } from "@ragni/shared";
+import { siteUrl } from "@/lib/env";
 import { Icon } from "@/components/ui/Icon";
 
 export type CartItem = { code: string; name: string; image?: string; price?: number; quantity: number };
@@ -66,7 +67,7 @@ export function CartProvider({ children, whatsapp, showPrices }: { children: Rea
   const update = (code: string, delta: number) => setItems((previous) => previous.map((i) => i.code === code ? { ...i, quantity: Math.max(1, Math.min(10, i.quantity + delta)) } : i));
   const totalQuantity = items.reduce((n, i) => n + i.quantity, 0);
   const allPriced = showPrices && items.every((i) => typeof i.price === "number");
-  const message = `Hello Ragni Silks! I would like to enquire about these sarees:\n\n${items.map((i) => `${i.name} (${i.code}) — Qty ${i.quantity}`).join("\n")}\n\nPlease confirm availability and prices.`;
+  const message = `Hello Ragni Silks! I would like to enquire about these sarees:\n\n${items.map((i) => `${i.name} (${i.code}) — Qty ${i.quantity}\n${siteUrl}/sarees/${i.code}`).join("\n")}\n\nPlease confirm availability and prices.`;
   return (
     <CartContext.Provider value={{ items, add, openCart: () => setOpen(true) }}>
       {children}
