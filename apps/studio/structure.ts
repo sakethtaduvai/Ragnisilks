@@ -1,3 +1,4 @@
+import { shopCategoryFilter, shopCategoryParams } from "./shopCategories";
 import type { StructureResolver } from "sanity/structure";
 
 /** Admin menu, ordered for the shop staff's daily work. */
@@ -11,8 +12,13 @@ export const structure: StructureResolver = (S) =>
       S.documentTypeListItem("reel").title("All reels"),
       S.divider(),
       S.documentTypeListItem("saree").title("Sarees"),
-      S.documentTypeListItem("category").title("Categories"),
-      S.documentTypeListItem("style").title("Styles (e.g. Kanchipuram › Meenakari)"),
+      S.listItem().id("category").title("Categories").child(
+        S.documentTypeList("style")
+          .title("Kanchipuram Pattu categories")
+          .filter(`_type == "style" && ${shopCategoryFilter}`).params(shopCategoryParams).initialValueTemplates([])
+          .defaultOrdering([{ field: "order", direction: "asc" }]),
+      ),
+
       S.divider(),
       S.listItem().title("Page content (headings, menu, footer…)").id("siteContent").child(S.document().schemaType("siteContent").documentId("siteContent")),
       S.documentTypeListItem("policy").title("Policy pages (privacy, terms…)"),

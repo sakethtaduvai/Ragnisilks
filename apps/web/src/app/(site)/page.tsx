@@ -28,8 +28,8 @@ export default async function HomePage() {
     getReels(),
   ]);
   // Style tiles and the big home section follow whichever category is marked "Main category" in the admin panel.
-  const [styles, allStyles] = await Promise.all([getStyles(primaryCategory(categories)?.slug), getStyles()]);
-  const sareeTypes = sareeTypeOptions(categories, allStyles, content.enquiry.notSureLabel);
+  const styles = await getStyles();
+  const sareeTypes = sareeTypeOptions(styles, content.enquiry.notSureLabel);
 
   return (
     <>

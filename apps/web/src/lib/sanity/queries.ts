@@ -19,7 +19,7 @@ export const stylesQuery = /* groq */ `
 
 const sareeProjection = /* groq */ `{
   code, name,
-  "categorySlug": category->slug.current,
+  "categorySlug": coalesce(style->category->slug.current, category->slug.current),
   "styleSlug": style->slug.current,
   fabric, zari,
   "colours": coalesce(colours, []),
@@ -37,7 +37,7 @@ const sareeProjection = /* groq */ `{
 /** Filters are passed as params; null params are ignored by the `||` guards. */
 const sareeFilter = /* groq */ `
 _type == "saree" && stock != "sold"
-&& category->slug.current == $category
+&& coalesce(style->category->slug.current, category->slug.current) == $category
 && ($style == null || style->slug.current == $style)
 && ($fabric == null || fabric == $fabric)
 && ($zari == null || zari == $zari)`;
@@ -54,7 +54,7 @@ export const newArrivalsQuery = /* groq */ `
 *[_type == "saree" && stock != "sold"] | order(publishedAt desc) [0...10] ${sareeProjection}`;
 
 export const relatedQuery = /* groq */ `
-*[_type == "saree" && stock != "sold" && code != $code && category->slug.current == $category]
+*[_type == "saree" && stock != "sold" && code != $code && coalesce(style->category->slug.current, category->slug.current) == $category]
 | order(publishedAt desc) [0...4] ${sareeProjection}`;
 
 export const reelsQuery = /* groq */ `
@@ -63,7 +63,7 @@ export const reelsQuery = /* groq */ `
   "videoUrl": videoFile.asset->url,
   "thumbnailUrl": coalesce(thumbnailUrl, saree->images[0].asset->url),
   "sareeCode": saree->code,
-  "categorySlug": coalesce(category->slug.current, saree->category->slug.current),
+  "categorySlug": coalesce(style->category->slug.current, category->slug.current, saree->category->slug.current),
   "styleSlug": coalesce(style->slug.current, saree->style->slug.current),
   "featured": coalesce(featured, false),
   showFrom, showUntil,

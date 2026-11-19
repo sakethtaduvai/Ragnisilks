@@ -27,7 +27,7 @@ export function ReelsSection({ reels, styles, settings, content }: { reels: Reel
         />
         <nav aria-label="Filter reels" className="-mx-4 mb-9 flex gap-2.5 overflow-x-auto px-4">
           <FilterChip href="/reels" active>All</FilterChip>
-          {styles.slice(0, 5).map((s) => (
+          {styles.map((s) => (
             <FilterChip key={s.slug} href={`/reels?style=${s.slug}`} active={false}>{s.name}</FilterChip>
           ))}
         </nav>

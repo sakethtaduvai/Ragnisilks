@@ -1,3 +1,4 @@
+import { shopCategoryPicker } from "../shopCategories";
 import { defineField, defineType } from "sanity";
 
 /**
@@ -47,8 +48,16 @@ export const reel = defineType({
     }),
     defineField({ name: "caption", type: "text", rows: 3, group: "main" }),
     defineField({ name: "saree", title: "Saree in this reel", type: "reference", to: [{ type: "saree" }], group: "main" }),
-    defineField({ name: "category", type: "reference", to: [{ type: "category" }], group: "main", description: "Leave empty when a saree is linked" }),
-    defineField({ name: "style", type: "reference", to: [{ type: "style" }], group: "main" }),
+    defineField({ name: "category", type: "reference", to: [{ type: "category" }], hidden: true }),
+    defineField({
+      name: "style",
+      title: "Category",
+      type: "reference",
+      to: [{ type: "style" }],
+      options: shopCategoryPicker,
+      group: "main",
+      description: "Choose a Kanchipuram style, or leave empty to use the linked saree’s style.",
+    }),
     defineField({ name: "needsTagging", title: "Needs tagging", type: "boolean", group: "main", initialValue: false, description: "Set by the Instagram sync — untick after adding the saree" }),
     defineField({ name: "featured", title: "Featured on home page", type: "boolean", group: "schedule", initialValue: false }),
     defineField({ name: "showFrom", title: "Show from", type: "datetime", group: "schedule" }),

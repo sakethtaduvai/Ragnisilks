@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import {
   CATEGORIES,
+  KANCHIPURAM,
   KANCHI_STYLES,
   PAGE_SIZE,
   SAMPLE_SAREES,
@@ -29,13 +30,17 @@ import {
  */
 
 export const getCategories = cache(async (): Promise<Category[]> => {
-  if (!features.sanity) return CATEGORIES;
-  return sanityFetch<Category[]>(categoriesQuery, {}, ["category", "style"]);
+  if (!features.sanity) return CATEGORIES.filter(c => c.slug === KANCHIPURAM);
+  return (await sanityFetch<Category[]>(categoriesQuery, {}, ["category", "style"])).filter(c => c.slug === KANCHIPURAM);
 });
 
 export const getStyles = cache(async (categorySlug?: string): Promise<Style[]> => {
   const all = features.sanity ? await sanityFetch<Style[]>(stylesQuery, {}, ["style"]) : KANCHI_STYLES;
-  return categorySlug ? all.filter((s) => s.categorySlug === categorySlug) : all;
+  if (categorySlug && categorySlug !== KANCHIPURAM) return [];
+  return KANCHI_STYLES.flatMap(category => {
+    const style = all.find(s => s.categorySlug === KANCHIPURAM && s.slug === category.slug);
+    return style ? [{ ...style, name: category.name }] : [];
+  });
 });
 
 /** One page of sarees (PAGE_SIZE = 10, i.e. 5 x 2 on desktop). */

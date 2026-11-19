@@ -2,12 +2,12 @@ import "server-only";
 import { cache } from "react";
 import { SAMPLE_REELS, isReelLive, selectHeroReel, sortReels, type Reel } from "@ragni/shared";
 import { features } from "@/lib/env";
-import { sanityFetch } from "@/lib/sanity/client";
+import { sanityFreshFetch } from "@/lib/sanity/client";
 import { reelsQuery } from "@/lib/sanity/queries";
 
 /** Reels live right now (inside their Show from / until window), manual order then newest first. */
 export const getLiveReels = cache(async (): Promise<Reel[]> => {
-  const reels = features.sanity ? await sanityFetch<Reel[]>(reelsQuery, {}, ["reel"]) : SAMPLE_REELS;
+  const reels = features.sanity ? await sanityFreshFetch<Reel[]>(reelsQuery) : SAMPLE_REELS;
   const now = new Date();
   return sortReels(reels.filter((r) => isReelLive(r, now)));
 });

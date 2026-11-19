@@ -1,3 +1,4 @@
+import { shopCategoryPicker } from "../shopCategories";
 import { defineField, defineType } from "sanity";
 
 const tone = defineField({
@@ -10,7 +11,7 @@ const tone = defineField({
 
 export const category = defineType({
   name: "category",
-  title: "Category",
+  title: "Parent collection",
   type: "document",
   fields: [
     defineField({ name: "name", type: "string", validation: (r) => r.required() }),
@@ -38,13 +39,13 @@ export const category = defineType({
 
 export const style = defineType({
   name: "style",
-  title: "Style",
+  title: "Category",
   type: "document",
   description: "A style inside a category, e.g. Kanchipuram › Meenakari, Dharmavaram, Tissue",
   fields: [
     defineField({ name: "name", type: "string", validation: (r) => r.required() }),
     defineField({ name: "slug", type: "slug", options: { source: "name" }, validation: (r) => r.required() }),
-    defineField({ name: "category", type: "reference", to: [{ type: "category" }], validation: (r) => r.required() }),
+    defineField({ name: "category", type: "reference", to: [{ type: "category" }], hidden: true, initialValue: { _ref: "category-kanchipuram-pattu" } }),
     defineField({ name: "blurb", type: "text", rows: 2 }),
     defineField({ name: "order", type: "number", initialValue: 10 }),
     tone,
@@ -79,14 +80,14 @@ export const saree = defineType({
         }),
     }),
     defineField({ name: "name", type: "string", group: "main", validation: (r) => r.required() }),
-    defineField({ name: "category", type: "reference", to: [{ type: "category" }], group: "main", validation: (r) => r.required() }),
+    defineField({ name: "category", type: "reference", to: [{ type: "category" }], hidden: true, initialValue: { _ref: "category-kanchipuram-pattu" } }),
     defineField({
       name: "style",
       type: "reference",
       to: [{ type: "style" }],
       group: "main",
-      description: "Only for categories with styles (Kanchipuram)",
-      options: { filter: ({ document }) => ({ filter: "category._ref == $cat", params: { cat: (document?.category as { _ref?: string })?._ref } }) },
+      title: "Category",
+      options: shopCategoryPicker,
     }),
     defineField({
       name: "fabric",

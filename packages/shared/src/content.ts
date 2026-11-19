@@ -72,7 +72,6 @@ export const DEFAULT_CONTENT: SiteContent = {
   header: {
     nav: [
       { label: "Pattu Sarees", href: "/collections/kanchipuram-pattu" },
-      { label: "Bridal Pattu", href: "/collections/bridal-pattu" },
       { label: "Reels", href: "/reels" },
       { label: "Wholesale", href: "/#wholesale" },
       { label: "Visit Store", href: "/#visit" },
@@ -114,7 +113,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     eyebrow: "The Pattu Collection",
     title: "Every pattu, under one gopuram",
     intro:
-      "Kanchipuram in every style, plus Gadwal, Uppada, Banarasi and soft silk pattu — pick one to see its sarees and reels.",
+      "Explore Kanchipuram Pattu by category to see its sarees and reels.",
     viewAllLabel: "View all pattu sarees",
     featuredTitle: "One weave, many styles",
     featuredIntro: "Choose the style you love — every one with its own sarees and reels.",

@@ -10,6 +10,7 @@
     "clean": "rm -rf dist .sanity .turbo node_modules"
   },
   "dependencies": {
+    "@ragni/shared": "*",
     "@sanity/vision": "^6.18.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",

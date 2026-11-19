@@ -14,6 +14,7 @@ export const getContent = cache(async (): Promise<SiteContent> => {
   if (content.how.intro === "No carts, no checkout forms. Just the saree you saw, and a conversation with our team.") {
     content.how.intro = DEFAULT_CONTENT.how.intro;
   }
+  if (content.collection.intro === "Kanchipuram in every style, plus Gadwal, Uppada, Banarasi and soft silk pattu — pick one to see its sarees and reels.") content.collection.intro = DEFAULT_CONTENT.collection.intro;
   // Footage uploaded in the admin panel replaces the built-in clip.
   if (typeof remote?.heroVideoUrl === "string" && remote.heroVideoUrl.trim()) {
     content.hero.videoUrl = remote.heroVideoUrl;

@@ -69,9 +69,7 @@ export const KANCHI_STYLES: Style[] = [
   { slug: "meenakari", name: "Meenakari", blurb: "Coloured meena threads woven through the zari motifs.", tone: "#6B2347", order: 3 },
   { slug: "dharmavaram", name: "Dharmavaram", blurb: "Broad borders and grand brocade pallus.", tone: "#2B3F6B", order: 4 },
   { slug: "tissue", name: "Tissue", blurb: "Zari-shot tissue silk with a soft metallic glow.", tone: "#7A6A3A", order: 5 },
-  { slug: "pure-zari", name: "Pure Zari", blurb: "Woven with pure zari — silver thread finished in gold.", tone: "#9C3B1E", order: 6 },
-  { slug: "bridal-kanchi", name: "Bridal Kanchi", blurb: "Heavy zari Kanchipurams for the wedding day.", tone: "#5A1420", order: 7 },
-  { slug: "soft-kanchi", name: "Soft Kanchi", blurb: "Kanchipuram styling with an easy, light drape.", tone: "#1F4D3A", order: 8 },
+  { slug: "soft-kanchi", name: "Soft Kanchi", blurb: "Kanchipuram styling with an easy, light drape.", tone: "#1F4D3A", order: 6 },
 ].map((s) => ({ ...s, categorySlug: KANCHIPURAM }));
 
 export const FABRIC_LABEL: Record<Fabric, string> = {
@@ -96,18 +94,9 @@ export const OCCASION_LABEL: Record<Occasion, string> = {
 export const FABRICS = Object.keys(FABRIC_LABEL) as Fabric[];
 export const ZARIS = Object.keys(ZARI_LABEL) as Zari[];
 
-/**
- * Options for the enquiry form's "Saree type" dropdown, built from the shop's own categories and styles:
- * "<Category> — <Style>" for categories that have styles, otherwise just the category name.
- */
-export function sareeTypeOptions(categories: Category[], styles: Style[], notSureLabel: string): string[] {
-  const options = [notSureLabel];
-  for (const c of [...categories].sort((a, b) => a.order - b.order)) {
-    const own = styles.filter((s) => s.categorySlug === c.slug).sort((a, b) => a.order - b.order);
-    if (own.length === 0) options.push(c.name.slice(0, 60));
-    else for (const s of own) options.push(`${c.name} — ${s.name}`.slice(0, 60));
-  }
-  return options;
+/** Categories offered in the enquiry form, in catalogue order. */
+export function sareeTypeOptions(styles: Style[], notSureLabel: string): string[] {
+  return [notSureLabel, ...styles.map(style => style.name.slice(0, 60))];
 }
 
 /** The category marked "Main category" in the admin panel (falls back to the first one that has styles). */

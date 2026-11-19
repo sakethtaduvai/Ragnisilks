@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { formatIndianPhone, sareeTypeOptions, whatsappUrl } from "@ragni/shared";
 import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
-import { getCategories, getStyles } from "@/server/services/catalogue.service";
+import { getStyles } from "@/server/services/catalogue.service";
 import { getContent } from "@/server/services/content.service";
 import { getSettings } from "@/server/services/settings.service";
 
@@ -25,9 +25,9 @@ function safeReelUrl(value: unknown): string | undefined {
 }
 
 export default async function EnquirePage({ searchParams }: Props) {
-  const [settings, content, categories, styles] = await Promise.all([getSettings(), getContent(), getCategories(), getStyles()]);
+  const [settings, content, styles] = await Promise.all([getSettings(), getContent(), getStyles()]);
   const e = content.enquiry;
-  const sareeTypes = sareeTypeOptions(categories, styles, e.notSureLabel);
+  const sareeTypes = sareeTypeOptions(styles, e.notSureLabel);
   const reelUrl = safeReelUrl((await searchParams).reel);
 
   return (

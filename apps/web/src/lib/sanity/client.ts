@@ -35,3 +35,9 @@ export async function sanityFetch<T>(query: string, params: QueryParams = {}, ta
     next: { revalidate: 3600, tags },
   });
 }
+
+/** Read published reels directly so a newly tagged reel appears on the next visit. */
+export async function sanityFreshFetch<T>(query: string): Promise<T> {
+  if (!readClient) throw new Error("Sanity is not configured");
+  return readClient.withConfig({ useCdn: false }).fetch<T>(query, {}, { cache: "no-store" });
+}

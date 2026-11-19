@@ -16,7 +16,7 @@ export default defineConfig({
   schema: { types: schemaTypes },
   document: {
     // Site settings is a single document: hide "create new" for it.
-    newDocumentOptions: (prev) => prev.filter((item) => !["siteSettings", "siteContent"].includes(item.templateId)),
+    newDocumentOptions: (prev) => prev.filter((item) => !["siteSettings", "siteContent", "category", "style"].includes(item.templateId)),
     actions: (prev, ctx) =>
       ["siteSettings", "siteContent"].includes(ctx.schemaType) ? prev.filter((a) => !["duplicate", "delete", "unpublish"].includes(a.action ?? "")) : prev,
   },
