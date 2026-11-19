@@ -147,17 +147,11 @@ export const DEFAULT_CONTENT: SiteContent = {
         href: "/collections/kanchipuram-pattu?fabric=semi-pattu",
       },
       {
-        label: "Zari",
-        title: "Pure & Tested Zari",
-        text: "Pure zari uses real silver thread coated in gold; tested zari gives the same shine with a copper core.",
-        href: "/collections/kanchipuram-pattu?zari=pure",
-        dark: true,
-      },
-      {
         label: "Weave",
         title: "Meenakari",
         text: "Coloured threads woven into the zari motifs, like enamel on gold jewellery.",
         href: "/collections/kanchipuram-pattu?style=meenakari",
+        dark: true,
       },
     ],
   },

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FABRICS, FABRIC_LABEL, ZARIS, ZARI_LABEL, findCategory, whatsappUrl } from "@ragni/shared";
+import { FABRICS, FABRIC_LABEL, findCategory, whatsappUrl } from "@ragni/shared";
 import { FilterChip } from "@/components/catalogue/FilterChip";
 import { Pagination } from "@/components/catalogue/Pagination";
 import { SareeCard } from "@/components/catalogue/SareeCard";
@@ -42,11 +42,11 @@ export default async function CollectionPage({ params, searchParams }: Props) {
 
   const [styles, settings] = await Promise.all([getStyles(slug), getSettings()]);
   const style = styles.find((s) => s.slug === q.style);
-  const result = await getSarees({ category: slug, style: style?.slug, fabric: q.fabric, zari: q.zari, page: q.page ?? 1 });
+  const result = await getSarees({ category: slug, style: style?.slug, fabric: q.fabric, page: q.page ?? 1 });
 
   const title = style ? style.name : category.name;
   const blurb = style ? style.blurb : category.blurb;
-  const base = { style: style?.slug, fabric: q.fabric, zari: q.zari, view: q.view };
+  const base = { style: style?.slug, fabric: q.fabric, view: q.view };
   const start = (result.page - 1) * result.pageSize + 1;
   const end = start + result.items.length - 1;
 
@@ -94,15 +94,6 @@ export default async function CollectionPage({ params, searchParams }: Props) {
               {FABRICS.map((f) => (
                 <FilterChip key={f} href={collectionHref(slug, { ...base, fabric: f })} active={q.fabric === f}>
                   {FABRIC_LABEL[f]}
-                </FilterChip>
-              ))}
-            </div>
-            <div role="group" aria-label="Zari" className="flex flex-wrap items-center gap-2">
-              <span className="mr-1 text-[13px] font-semibold uppercase tracking-[0.14em] text-gold-text">Zari</span>
-              <FilterChip href={collectionHref(slug, { ...base, zari: undefined })} active={!q.zari}>All</FilterChip>
-              {ZARIS.map((z) => (
-                <FilterChip key={z} href={collectionHref(slug, { ...base, zari: z })} active={q.zari === z}>
-                  {ZARI_LABEL[z]}
                 </FilterChip>
               ))}
             </div>
